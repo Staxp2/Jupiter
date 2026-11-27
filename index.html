@@ -15,6 +15,7 @@
       --text-main: #000000;
       --text-muted: rgba(0, 0, 0, 0.48);
       --accent-blue: #007AFF;
+      --accent-text: #007AFF;
       --pill-btn-bg: #007AFF;
       --accent-glow: rgba(0, 122, 255, 0.14);
       --weekend-radial: radial-gradient(circle at center, rgba(0, 122, 255, 0.16) 0%, rgba(0, 122, 255, 0.04) 48%, transparent 72%);
@@ -25,7 +26,10 @@
       --modal-bg: rgba(255, 255, 255, 0.98);
       --input-bg: rgba(0, 0, 0, 0.045);
       --progress-track: rgba(0, 122, 255, 0.15);
-      --blur-fade: linear-gradient(to top, rgba(244, 243, 239, 0.95) 0%, rgba(244, 243, 239, 0.6) 50%, transparent 100%);
+      --blur-fade: linear-gradient(to top, rgba(244, 243, 239, 0.96) 0%, rgba(244, 243, 239, 0.72) 52%, transparent 100%);
+      --divider-color: rgba(0, 0, 0, 0.07);
+      --popover-bg: rgba(255, 255, 255, 0.84);
+      --popover-glow: radial-gradient(circle at 68% 36%, rgba(0, 122, 255, 0.16) 0%, transparent 62%);
     }
 
     :root[data-theme="dark"] {
@@ -35,6 +39,7 @@
       --text-main: #FFFFFF;
       --text-muted: rgba(255, 255, 255, 0.48);
       --accent-blue: #5E9EFF;
+      --accent-text: #5E9EFF;
       --pill-btn-bg: #1D63B8;
       --accent-glow: rgba(94, 158, 255, 0.18);
       --weekend-radial: radial-gradient(circle at center, rgba(29, 99, 184, 0.26) 0%, rgba(16, 48, 92, 0.12) 45%, transparent 72%);
@@ -45,7 +50,34 @@
       --modal-bg: rgba(28, 28, 30, 0.98);
       --input-bg: rgba(255, 255, 255, 0.08);
       --progress-track: rgba(94, 158, 255, 0.2);
-      --blur-fade: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.6) 50%, transparent 100%);
+      --blur-fade: linear-gradient(to top, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.72) 52%, transparent 100%);
+      --divider-color: rgba(255, 255, 255, 0.09);
+      --popover-bg: rgba(28, 29, 33, 0.84);
+      --popover-glow: radial-gradient(circle at 68% 36%, rgba(29, 99, 184, 0.34) 0%, transparent 62%);
+    }
+
+    :root[data-theme="dark"] {
+      --bg-color: #000000;
+      --card-bg: #1C1C1E;
+      --card-border: 1px solid rgba(255, 255, 255, 0.11);
+      --text-main: #FFFFFF;
+      --text-muted: rgba(255, 255, 255, 0.48);
+      --accent-blue: #0031DE;
+      --accent-text: #6B8EFF;
+      --pill-btn-bg: #0031DE;
+      --accent-glow: rgba(0, 49, 222, 0.24);
+      --weekend-radial: radial-gradient(circle at center, rgba(0, 49, 222, 0.34) 0%, rgba(0, 31, 148, 0.15) 45%, transparent 72%);
+      --badge-bg: rgba(255, 255, 255, 0.08);
+      --dock-bg: rgba(24, 24, 26, 0.9);
+      --dock-pill-active: rgba(255, 255, 255, 0.12);
+      --glass-blur: blur(28px) saturate(180%);
+      --modal-bg: rgba(28, 28, 30, 0.98);
+      --input-bg: rgba(255, 255, 255, 0.08);
+      --progress-track: rgba(0, 49, 222, 0.28);
+      --blur-fade: linear-gradient(to top, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.72) 52%, transparent 100%);
+      --divider-color: rgba(255, 255, 255, 0.09);
+      --popover-bg: rgba(28, 29, 33, 0.84);
+      --popover-glow: radial-gradient(circle at 68% 36%, rgba(0, 49, 222, 0.36) 0%, transparent 62%);
     }
 
     * {
@@ -73,140 +105,7 @@
       flex-direction: column;
     }
 
-    /* Glassmorphic bottom blur fade zone underneath dock */
-    .bottom-blur-gradient {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 118px;
-      background: var(--blur-fade);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0) 100%);
-      mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0) 100%);
-      pointer-events: none;
-      z-index: 99;
-    }
-
-    /* Search View Future Date Flipper & Strip */
-    .date-flipper-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .date-nav-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--input-bg);
-      border: var(--card-border);
-      color: var(--text-main);
-      font-size: 1rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: transform 0.15s ease, background 0.2s ease;
-    }
-
-    .date-nav-btn:active {
-      transform: scale(0.93);
-    }
-
-    .date-center-pill {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: var(--input-bg);
-      border: var(--card-border);
-      border-radius: 14px;
-      padding: 6px 10px;
-      cursor: pointer;
-      position: relative;
-      min-width: 0;
-    }
-
-    .date-center-main {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--text-main);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .date-center-sub {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--accent-blue);
-      margin-top: 1px;
-    }
-
-    .week-strip-scroll {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-    }
-
-    .week-strip-scroll::-webkit-scrollbar {
-      display: none;
-    }
-
-    .week-day-chip {
-      min-width: 48px;
-      padding: 8px 6px;
-      border-radius: 14px;
-      background: var(--input-bg);
-      border: var(--card-border);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: all 0.18s ease;
-    }
-
-    .week-day-chip.active {
-      background: var(--accent-blue);
-      border-color: var(--accent-blue);
-      color: #FFFFFF;
-    }
-
-    .week-day-chip.active .week-chip-dow,
-    .week-day-chip.active .week-chip-tag {
-      color: rgba(255, 255, 255, 0.88);
-    }
-
-    .week-chip-dow {
-      font-size: 0.68rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    .week-chip-num {
-      font-size: 0.96rem;
-      font-weight: 700;
-    }
-
-    .week-chip-tag {
-      font-size: 0.62rem;
-      font-weight: 700;
-      color: var(--accent-blue);
-    }
-
+    /* Clean Greeting Header */
     .greeting-row {
       display: flex;
       justify-content: space-between;
@@ -243,6 +142,7 @@
       transform: scale(0.96);
     }
 
+    /* Weekend Minimal Ambient Glow View */
     .weekend-stage {
       flex: 1;
       display: flex;
@@ -253,7 +153,7 @@
       min-height: 62vh;
       padding: 24px 16px;
       background: var(--weekend-radial);
-      border-radius: 32px;
+      border-radius: 34px;
     }
 
     .weekend-headline {
@@ -296,18 +196,20 @@
       transition: color 0.2s ease, background-color 0.2s ease;
     }
 
-    .weekend-secondary-link:hover, .weekend-secondary-link:active {
+    .weekend-secondary-link:hover,
+    .weekend-secondary-link:active {
       color: var(--text-main);
       background: var(--badge-bg);
     }
 
+    /* Monday Preview Banner when viewing from Weekend */
     .monday-preview-banner {
       display: flex;
       justify-content: space-between;
       align-items: center;
       background: var(--card-bg);
       border: 1px solid var(--accent-blue);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 11px 16px;
       margin-bottom: 12px;
       font-size: 0.85rem;
@@ -316,7 +218,7 @@
 
     .monday-back-btn {
       background: var(--accent-glow);
-      color: var(--accent-blue);
+      color: var(--accent-text);
       border: none;
       border-radius: 999px;
       padding: 5px 12px;
@@ -325,6 +227,7 @@
       cursor: pointer;
     }
 
+    /* Card Stack & Squircle Class Cards */
     .card-stack {
       display: flex;
       flex-direction: column;
@@ -334,7 +237,7 @@
     .avec-card {
       background: var(--card-bg);
       border: var(--card-border);
-      border-radius: 24px;
+      border-radius: 26px;
       padding: 18px 20px;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
       cursor: pointer;
@@ -348,6 +251,10 @@
     .avec-card.active-period {
       border: 1.5px solid var(--accent-blue);
       box-shadow: 0 0 0 4px var(--accent-glow), 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .avec-card.event-card {
+      border: 1.5px solid var(--accent-blue);
     }
 
     .class-header {
@@ -365,14 +272,14 @@
     }
 
     .emoji-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
       background: var(--badge-bg);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       flex-shrink: 0;
     }
 
@@ -388,7 +295,7 @@
     .class-time-wrap {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       flex-shrink: 0;
     }
 
@@ -412,12 +319,13 @@
       font-size: 0.84rem;
       color: var(--text-muted);
       margin-top: 4px;
-      margin-left: 51px;
+      margin-left: 53px;
     }
 
+    /* Live Period Progress Bar */
     .period-progress-wrap {
       margin-top: 12px;
-      margin-left: 51px;
+      margin-left: 53px;
     }
 
     .period-progress-meta {
@@ -425,7 +333,7 @@
       justify-content: space-between;
       font-size: 0.74rem;
       font-weight: 600;
-      color: var(--accent-blue);
+      color: var(--accent-text);
       margin-bottom: 5px;
     }
 
@@ -446,7 +354,7 @@
 
     .task-preview-list {
       margin-top: 10px;
-      margin-left: 51px;
+      margin-left: 53px;
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -462,7 +370,7 @@
 
     .task-preview-item::before {
       content: "•";
-      color: var(--accent-blue);
+      color: var(--accent-text);
       font-weight: bold;
     }
 
@@ -482,6 +390,23 @@
       flex-shrink: 0;
     }
 
+    /* Smooth Bottom Blur Fade Area Underneath Floating Dock */
+    .bottom-blur-gradient {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 124px;
+      background: var(--blur-fade);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 48%, rgba(0, 0, 0, 0) 100%);
+      mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 48%, rgba(0, 0, 0, 0) 100%);
+      pointer-events: none;
+      z-index: 95;
+    }
+
+    /* Multi-Part Floating Bottom Dock */
     .floating-dock-wrapper {
       position: fixed;
       bottom: calc(env(safe-area-inset-bottom, 12px) + 12px);
@@ -506,7 +431,7 @@
       display: flex;
       align-items: center;
       gap: 4px;
-      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.22);
     }
 
     .dock-group-btn {
@@ -553,17 +478,18 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.22);
       transition: transform 0.15s ease;
     }
 
-    .dock-circle-btn:active, .dock-group-btn:active {
+    .dock-circle-btn:active,
+    .dock-group-btn:active {
       transform: scale(0.94);
     }
 
     .dock-circle-btn.active {
       border-color: var(--accent-blue);
-      color: var(--accent-blue);
+      color: var(--accent-text);
     }
 
     .profile-avatar-circle {
@@ -580,14 +506,207 @@
       justify-content: center;
     }
 
-    .dock-group-btn svg, .dock-circle-btn svg {
+    .dock-group-btn svg,
+    .dock-circle-btn svg {
+      width: 20px;
+      height: 20px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2;
       stroke-linecap: round;
       stroke-linejoin: round;
+      flex-shrink: 0;
     }
 
+    /* Floating Liquid Glass Context Popover Menu */
+    .menu-popover-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.22);
+      z-index: 140;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .menu-popover-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .floating-menu-popover {
+      position: fixed;
+      bottom: calc(env(safe-area-inset-bottom, 12px) + 78px);
+      left: max(18px, calc(50% - 196px));
+      width: 266px;
+      background: var(--popover-glow), var(--popover-bg);
+      backdrop-filter: blur(32px) saturate(190%);
+      -webkit-backdrop-filter: blur(32px) saturate(190%);
+      border: var(--card-border);
+      border-radius: 24px;
+      padding: 6px 0;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      z-index: 150;
+      transform-origin: bottom left;
+      transform: scale(0.86) translateY(10px);
+      opacity: 0;
+      visibility: hidden;
+      transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .floating-menu-popover.open {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .popover-menu-row {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 11px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 500;
+      letter-spacing: -0.15px;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.14s ease;
+    }
+
+    .popover-menu-row:active,
+    .popover-menu-row:hover {
+      background: var(--badge-bg);
+    }
+
+    .popover-row-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .popover-row-left svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.9;
+      flex-shrink: 0;
+    }
+
+    .popover-row-count {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .popover-divider {
+      height: 1px;
+      background: var(--divider-color);
+      margin: 5px 16px;
+    }
+
+    .date-nav-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--input-bg);
+      border: var(--card-border);
+      color: var(--text-main);
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+
+    .date-nav-btn:active {
+      transform: scale(0.92);
+    }
+
+    .date-center-pill {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--input-bg);
+      border: var(--card-border);
+      border-radius: 16px;
+      padding: 6px 10px;
+      cursor: pointer;
+      position: relative;
+      min-width: 0;
+    }
+
+    .date-center-main {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .date-center-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent-text);
+      margin-top: 1px;
+    }
+
+    .week-strip-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .week-strip-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .week-day-chip {
+      min-width: 48px;
+      padding: 8px 6px;
+      border-radius: 16px;
+      background: var(--input-bg);
+      border: var(--card-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+
+    .week-day-chip.active {
+      background: var(--pill-btn-bg);
+      border-color: var(--pill-btn-bg);
+      color: #FFFFFF;
+    }
+
+    .week-day-chip.active span {
+      color: #FFFFFF !important;
+    }
+
+    /* Bottom Sheet Modal */
     .sheet-overlay {
       position: fixed;
       top: 0;
@@ -616,8 +735,8 @@
       width: 100%;
       max-width: 480px;
       background: var(--modal-bg);
-      border-top-left-radius: 28px;
-      border-top-right-radius: 28px;
+      border-top-left-radius: 30px;
+      border-top-right-radius: 30px;
       border-top: var(--card-border);
       z-index: 201;
       padding: 22px 20px calc(env(safe-area-inset-bottom, 20px) + 24px) 20px;
@@ -655,10 +774,149 @@
       cursor: pointer;
     }
 
-    input[type="text"], input[type="date"], select, textarea {
+    /* Apple Account Style Profile Sheet */
+    .acct-user-card {
+      background: var(--input-bg);
+      border: var(--card-border);
+      border-radius: 22px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .acct-user-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .acct-avatar-lg {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #5E9EFF 0%, #AF52DE 100%);
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .acct-check-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #34C759;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .acct-pill-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .acct-pill-btn {
+      background: var(--input-bg);
+      border: var(--card-border);
+      border-radius: 999px;
+      padding: 12px 14px;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .acct-pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    .acct-menu-group {
+      background: var(--input-bg);
+      border: var(--card-border);
+      border-radius: 22px;
+      overflow: hidden;
+    }
+
+    .acct-menu-row {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--divider-color);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-main);
+      font-size: 0.96rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.15s ease;
+    }
+
+    .acct-menu-row:last-child {
+      border-bottom: none;
+    }
+
+    .acct-menu-row:active {
+      background: var(--badge-bg);
+    }
+
+    .acct-menu-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .acct-icon-box {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--badge-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+      flex-shrink: 0;
+    }
+
+    .acct-menu-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .acct-blue-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+    }
+
+    /* Form & Interactive Controls */
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
       width: 100%;
       padding: 13px 15px;
-      border-radius: 14px;
+      border-radius: 16px;
       border: var(--card-border);
       background: var(--input-bg);
       color: var(--text-main);
@@ -689,7 +947,7 @@
       background: var(--text-main);
       color: var(--bg-color);
       border: none;
-      border-radius: 14px;
+      border-radius: 16px;
       font-size: 0.98rem;
       font-weight: 600;
       cursor: pointer;
@@ -706,7 +964,7 @@
       background: var(--card-bg);
       border: var(--card-border);
       padding: 11px 12px;
-      border-radius: 14px;
+      border-radius: 16px;
       color: var(--text-muted);
       font-size: 0.92rem;
       font-weight: 500;
@@ -722,129 +980,6 @@
       border-color: var(--text-main);
     }
 
-    /* iOS Apple Account style profile sheet elements */
-    .apple-account-header {
-      background: var(--card-bg);
-      border: var(--card-border);
-      border-radius: 20px;
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .apple-account-info {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-width: 0;
-    }
-
-    .apple-account-avatar {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #5E9EFF 0%, #AF52DE 100%);
-      color: #FFFFFF;
-      font-size: 1.2rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .apple-account-name {
-      font-size: 1.1rem;
-      font-weight: 700;
-      letter-spacing: -0.2px;
-    }
-
-    .apple-account-check {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: #34C759;
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.8rem;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .apple-pill-row {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .apple-action-pill {
-      background: var(--card-bg);
-      border: var(--card-border);
-      border-radius: 16px;
-      padding: 14px 12px;
-      text-align: center;
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--text-main);
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease;
-    }
-
-    .apple-action-pill:active {
-      transform: scale(0.97);
-    }
-
-    .apple-settings-list {
-      background: var(--card-bg);
-      border: var(--card-border);
-      border-radius: 20px;
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-
-    .apple-settings-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 16px;
-      border-bottom: var(--card-border);
-      background: transparent;
-      border-top: none;
-      border-left: none;
-      border-right: none;
-      width: 100%;
-      color: var(--text-main);
-      font-size: 0.98rem;
-      font-weight: 500;
-      cursor: pointer;
-      text-align: left;
-      font-family: inherit;
-      transition: background 0.15s ease;
-    }
-
-    .apple-settings-item:last-child {
-      border-bottom: none;
-    }
-
-    .apple-settings-item:active {
-      background: var(--badge-bg);
-    }
-
-    .apple-settings-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .apple-settings-icon {
-      font-size: 1.15rem;
-    }
-
     .menu-action-card {
       display: flex;
       align-items: center;
@@ -852,7 +987,7 @@
       width: 100%;
       background: var(--card-bg);
       border: var(--card-border);
-      border-radius: 18px;
+      border-radius: 22px;
       padding: 14px 16px;
       color: var(--text-main);
       text-align: left;
@@ -867,7 +1002,7 @@
     .menu-action-icon {
       width: 42px;
       height: 42px;
-      border-radius: 13px;
+      border-radius: 14px;
       background: var(--badge-bg);
       display: flex;
       align-items: center;
@@ -885,7 +1020,7 @@
     .emoji-choice {
       flex: 1;
       padding: 10px 0;
-      border-radius: 12px;
+      border-radius: 14px;
       border: var(--card-border);
       background: var(--input-bg);
       font-size: 1.2rem;
@@ -919,20 +1054,163 @@
       cursor: pointer;
       flex-shrink: 0;
     }
+
+    /* Full-Screen 4-Step Interactive Onboarding Overlay */
+    .onboarding-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-color);
+      z-index: 500;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: calc(env(safe-area-inset-top, 16px) + 16px) 20px calc(env(safe-area-inset-bottom, 16px) + 20px) 20px;
+      overflow-y: auto;
+    }
+
+    .onboarding-overlay.open {
+      display: flex;
+    }
+
+    .onboarding-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card-bg);
+      border: var(--card-border);
+      border-radius: 30px;
+      padding: 28px 22px 24px 22px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .onboarding-hero-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #5E9EFF 0%, #1D63B8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 18px auto;
+      box-shadow: 0 10px 28px rgba(29, 99, 184, 0.38);
+    }
+
+    .onboarding-title {
+      font-size: 1.48rem;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      text-align: center;
+      margin: 0 0 8px 0;
+    }
+
+    .onboarding-sub {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.45;
+      margin: 0 0 20px 0;
+    }
+
+    .onboarding-feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .onboarding-feature-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--input-bg);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+
+    .onboarding-feature-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--badge-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .onboarding-dots {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .onboarding-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      transition: all 0.25s ease;
+    }
+
+    .onboarding-dot.active {
+      width: 22px;
+      background: var(--accent-blue);
+    }
+
+    .onboarding-nav-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    /* Progressive Continuous Squircle Curve Support */
+    @supports (corner-shape: squircle) {
+      .avec-card,
+      .emoji-badge,
+      .menu-action-card,
+      .menu-action-icon,
+      .acct-user-card,
+      .acct-menu-group,
+      .acct-icon-box,
+      .sheet-content,
+      .floating-menu-popover,
+      .date-center-pill,
+      .week-day-chip,
+      .student-pill,
+      .primary-btn,
+      .emoji-choice,
+      .onboarding-card,
+      .onboarding-hero-badge,
+      .onboarding-feature-item,
+      .onboarding-feature-icon,
+      input[type="text"],
+      input[type="date"],
+      select,
+      textarea {
+        corner-shape: squircle;
+      }
+    }
   </style>
 </head>
 <body>
 
 <div class="container">
+  <!-- Clean Greeting & Day Indicator -->
   <div class="greeting-row">
     <h1 class="greeting-title" id="greetingTitle" onclick="openProfileSheet()">Good morning, Christos.</h1>
-    <div class="day-pill" id="dayPill" onclick="cycleDayMode()">Weekend</div>
+    <div class="day-pill" id="dayPill" onclick="cycleDayMode()">Day 1</div>
   </div>
 
+  <!-- Main View Container -->
   <div id="appViewContainer" style="flex: 1; display: flex; flex-direction: column;"></div>
 </div>
 
-<!-- Glassmorphic Bottom Blur Fade Area -->
+<!-- Smooth Glassmorphic Bottom Blur Fade Area -->
 <div class="bottom-blur-gradient"></div>
 
 <!-- Multi-Part Floating Bottom Dock -->
@@ -966,21 +1244,28 @@
     </svg>
   </button>
 
-  <button class="dock-circle-btn" id="dockSearch" onclick="switchView('search')" title="Search & Day Hub">
+  <button class="dock-circle-btn" id="dockSearch" onclick="switchView('search')" title="Search & Future Dates">
     <svg width="21" height="21" viewBox="0 0 24 24">
       <circle cx="11" cy="11" r="7.5"></circle>
       <line x1="20.5" y1="20.5" x2="16.35" y2="16.35"></line>
     </svg>
   </button>
 
-  <button class="dock-circle-btn" id="dockProfile" onclick="openProfileSheet()" title="Profile & Settings">
+  <button class="dock-circle-btn" id="dockProfile" onclick="openProfileSheet()" title="Account & Settings">
     <div class="profile-avatar-circle" id="profileInitials">CH</div>
   </button>
 </nav>
 
+<!-- Floating Liquid Glass Context Popover Menu -->
+<div class="menu-popover-backdrop" id="menuPopoverBackdrop" onclick="closeMenuPopover()"></div>
+<div class="floating-menu-popover" id="floatingMenuPopover" role="menu" aria-label="Menu Bar"></div>
+
 <!-- Universal Bottom Sheet Modal -->
 <div class="sheet-overlay" id="sheetOverlay" onclick="closeSheets()"></div>
 <div class="sheet-content" id="sheetContent"></div>
+
+<!-- Full-Screen First-Time Onboarding Modal -->
+<div class="onboarding-overlay" id="onboardingOverlay"></div>
 
 <script>
   // Dual-Layer Persistent Storage (localStorage + IndexedDB + in-memory fallback)
@@ -1030,7 +1315,16 @@
   async function hydrateFromIndexedDB() {
     try {
       const db = await openJupiterDB();
-      const keys = ['jupiter_user_profile', 'jupiter_tasks', 'jupiter_custom_events', 'jupiter_theme', 'jupiter_semester', 'jupiter_day_override', 'jupiter_notes'];
+      const keys = [
+        'jupiter_user_profile',
+        'jupiter_tasks',
+        'jupiter_custom_events',
+        'jupiter_theme',
+        'jupiter_semester',
+        'jupiter_day_override',
+        'jupiter_notes',
+        'jupiter_onboarded'
+      ];
       for (const k of keys) {
         if (!safeGetItem(k)) {
           const val = await new Promise(res => {
@@ -1067,15 +1361,22 @@
   let selectedCompareUsers = ["christos", "stella", "aaliyah", "christopher", "michelle", "moshe", "robin"];
   let selectedEventEmoji = '📅';
 
+  // Day override: 'auto' (uses real calendar day; shows Weekend view on Sat/Sun), '1', '2', or 'weekend'
   let dayOverride = safeGetItem('jupiter_day_override') || 'auto';
   let previewingMonday = false;
+
+  // Search & Future Date Hub State
   let searchSelectedDateISO = null;
   let searchQueryText = '';
+
+  // Onboarding Step State
+  let onboardingStep = 1;
 
   let tasks = parseJSONSafe(safeGetItem('jupiter_tasks'), []);
   let customEvents = parseJSONSafe(safeGetItem('jupiter_custom_events'), []);
   let classNotes = parseJSONSafe(safeGetItem('jupiter_notes'), {});
 
+  // Helper to strictly format teacher emails as firstname.lastname@tdsb.on.ca
   function formatTdsbEmail(teacherName) {
     const parts = teacherName.trim().toLowerCase().replace(/[^a-z\s]/g, '').split(/\s+/);
     if (parts.length < 2) return `${parts[0] || 'teacher'}@tdsb.on.ca`;
@@ -1084,6 +1385,7 @@
     return `${firstNames}.${lastName}@tdsb.on.ca`;
   }
 
+  // Master Student Rosters
   const masterSchedules = {
     "aaliyah": { name: "Aaliyah", baseSchedule: [{ s1: { title: "Geography", room: "117A", teacher: "Robert Cooper" }, s2: { title: "Science", room: "310", teacher: "Ryan Marrast" } }, { s1: { title: "Family Studies", room: "113", teacher: "Sara Cook" }, s2: { title: "Drama", room: "200", teacher: "Douglas Langdon" } }, { s1: { title: "Math", room: "307", teacher: "Alf Scharlach" }, s2: { title: "English", room: "308", teacher: "Millee Zhou" } }, { s1: { title: "French", room: "114", teacher: "Leah Raghunath" }, s2: { title: "Gym", room: "GYM 2", teacher: "Danielle Hronsky" } }] },
     "caleb": { name: "Caleb", baseSchedule: [{ s1: { title: "Computer Technology", room: "119", teacher: "Wei Qin" }, s2: { title: "French", room: "114", teacher: "Leah Raghunath" } }, { s1: { title: "English", room: "308", teacher: "Millee Zhou" }, s2: { title: "Science", room: "311", teacher: "Xiao Yue Ding" } }, { s1: { title: "Math", room: "307", teacher: "Alf Scharlach" }, s2: { title: "Gym", room: "GYM 1", teacher: "Danielle Hronsky" } }, { s1: { title: "Drama", room: "200", teacher: "Sonya Ugarkovic" }, s2: { title: "Geography", room: "214", teacher: "Lucia Domingues" } }] },
@@ -1099,6 +1401,7 @@
     "stella": { name: "Stella", baseSchedule: [{ s1: { title: "Geography", room: "117A", teacher: "Robert Cooper" }, s2: { title: "Gym", room: "GYM 2", teacher: "Cecily Osborne" } }, { s1: { title: "Math", room: "227", teacher: "Ravi Singh" }, s2: { title: "Communications Technology", room: "122", teacher: "Lisa Rubenzahl" } }, { s1: { title: "English", room: "100", teacher: "Paul Savaria" }, s2: { title: "Science", room: "322", teacher: "Ryan Marrast" } }, { s1: { title: "French", room: "114", teacher: "Leah Raghunath" }, s2: { title: "Visual Arts", room: "120", teacher: "Stephanie Marshall" } }] }
   };
 
+  // Distinct Tinted Squircle Subject Badges
   const subjectStyles = {
     "Science": { emoji: "🧪", bgLight: "rgba(52, 199, 89, 0.14)", bgDark: "rgba(52, 199, 89, 0.22)" },
     "Geography": { emoji: "🌍", bgLight: "rgba(0, 122, 255, 0.14)", bgDark: "rgba(94, 158, 255, 0.22)" },
@@ -1123,7 +1426,7 @@
     };
   }
 
-  // Start times displayed on cards; endMin kept internally for live countdowns
+  // Bell Schedule: Displays ONLY start times on cards while keeping startMin & endMin for countdowns
   const regularTimes = [
     { slot: "Period 1", time: "9:00 AM", startMin: 9 * 60, endMin: 10 * 60 + 20 },
     { slot: "Period 2", time: "10:25 AM", startMin: 10 * 60 + 25, endMin: 11 * 60 + 40 },
@@ -1132,95 +1435,37 @@
     { slot: "Period 4", time: "2:00 PM", startMin: 14 * 60, endMin: 15 * 60 + 15 }
   ];
 
-  // Parse event time strings (e.g., "12:40 PM", "9:00 AM", "14:30") into minutes from midnight
+  // Parse human time strings (e.g. "12:40 PM", "9:00 AM", "14:15") into minutes since midnight for chronological sorting
   function parseTimeToMinutes(timeStr) {
     if (!timeStr) return 24 * 60;
-    const cleaned = String(timeStr).trim().toUpperCase();
-    const match = cleaned.match(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?/);
+    const clean = String(timeStr).trim().toUpperCase();
+    const match = clean.match(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?/);
     if (!match) return 24 * 60;
     let hours = parseInt(match[1], 10);
-    const mins = parseInt(match[2] || '0', 10);
+    const mins = match[2] ? parseInt(match[2], 10) : 0;
     const period = match[3];
     if (period === 'PM' && hours < 12) hours += 12;
     if (period === 'AM' && hours === 12) hours = 0;
     return hours * 60 + mins;
   }
 
-  // Build chronologically sorted timeline merging classes/lunch and matching calendar events
-  function buildChronologicalDayTimeline(student, dayNum, targetDateStr, includeClasses = true) {
-    const timeline = [];
-
-    if (includeClasses) {
-      const base = student.baseSchedule;
-      const order = (dayNum === 1) ? [0, 1, 2, 3] : [1, 0, 3, 2];
-
-      regularTimes.forEach((ts, i) => {
-        if (ts.slot === "Lunch") {
-          timeline.push({
-            kind: 'lunch',
-            sortMin: ts.startMin,
-            orderPriority: 1,
-            ts
-          });
-        } else {
-          const classIdx = (i > 2) ? i - 1 : i;
-          const cIdx = order[classIdx];
-          const classObj = base[cIdx][activeSemester];
-          timeline.push({
-            kind: 'class',
-            sortMin: ts.startMin,
-            orderPriority: 1,
-            ts,
-            classObj
-          });
-        }
-      });
-    }
-
-    const matchingEvents = customEvents.filter(ce => {
-      if (ce.date) return ce.date === targetDateStr;
-      if (!includeClasses) return false;
-      if (ce.day === 'all') return true;
-      return ce.day === dayNum;
-    });
-
-    matchingEvents.forEach(ce => {
-      timeline.push({
-        kind: 'event',
-        sortMin: parseTimeToMinutes(ce.time),
-        orderPriority: 0,
-        eventObj: ce
-      });
-    });
-
-    timeline.sort((a, b) => {
-      if (a.sortMin !== b.sortMin) return a.sortMin - b.sortMin;
-      return a.orderPriority - b.orderPriority;
-    });
-
-    return timeline;
-  }
-
-  function getTodayISO() {
-    const now = new Date();
-    const y = now.getFullYear();
-    const m = String(now.getMonth() + 1).padStart(2, '0');
-    const d = String(now.getDate()).padStart(2, '0');
-    return `${y}-${m}-${d}`;
-  }
-
-  function formatDateToISO(dateObj) {
+  function formatDateISO(dateObj) {
     const y = dateObj.getFullYear();
     const m = String(dateObj.getMonth() + 1).padStart(2, '0');
     const d = String(dateObj.getDate()).padStart(2, '0');
     return `${y}-${m}-${d}`;
   }
 
-  function parseISOToLocalDate(isoStr) {
-    const [y, m, d] = (isoStr || getTodayISO()).split('-').map(Number);
-    return new Date(y, (m || 1) - 1, d || 1);
+  function parseISODateLocal(isoStr) {
+    const [y, m, d] = isoStr.split('-').map(Number);
+    return new Date(y, m - 1, d);
   }
 
+  function getTodayISO() {
+    return formatDateISO(new Date());
+  }
+
+  // Odd calendar dates (1, 3, 5...) = Day 1, Even calendar dates (2, 4, 6...) = Day 2
   function getDayFromDateObj(dateObj) {
     return dateObj.getDate() % 2 === 1 ? 1 : 2;
   }
@@ -1323,20 +1568,178 @@
     customEvents = parseJSONSafe(safeGetItem('jupiter_custom_events'), customEvents);
     classNotes = parseJSONSafe(safeGetItem('jupiter_notes'), classNotes);
 
+    if (!searchSelectedDateISO) {
+      searchSelectedDateISO = getTodayISO();
+    }
+
     setTheme(currentTheme);
     renderApp();
+
+    if (safeGetItem('jupiter_onboarded') !== 'true') {
+      openOnboarding(1);
+    }
 
     setInterval(() => {
       if (currentView === 'schedule' && !isWeekendActive()) renderApp();
     }, 15000);
   }
 
+  // 4-Step Interactive First-Time Onboarding Flow
+  function openOnboarding(step = 1) {
+    onboardingStep = step;
+    closeSheets();
+    const overlay = document.getElementById('onboardingOverlay');
+    const student = masterSchedules[activeUser] || masterSchedules["christos"];
+
+    const dotsHTML = [1, 2, 3, 4].map(n =>
+      `<span class="onboarding-dot ${onboardingStep === n ? 'active' : ''}"></span>`
+    ).join('');
+
+    let bodyHTML = '';
+
+    if (step === 1) {
+      bodyHTML = `
+        <div class="onboarding-hero-badge">🪐</div>
+        <h2 class="onboarding-title">Welcome to Jupiter</h2>
+        <p class="onboarding-sub">Your daily schedule, tasks, and friend class comparator—all in one place.</p>
+        <div class="onboarding-feature-list">
+          <div class="onboarding-feature-item">
+            <div class="onboarding-feature-icon">⚡</div>
+            <div>
+              <div style="font-weight: 600; font-size: 0.92rem;">Automatic Day 1 & Day 2</div>
+              <div style="font-size: 0.78rem; color: var(--text-muted);">Live period progress & countdowns</div>
+            </div>
+          </div>
+          <div class="onboarding-feature-item">
+            <div class="onboarding-feature-icon">🗓️</div>
+            <div>
+              <div style="font-weight: 600; font-size: 0.92rem;">Future Date Flipper</div>
+              <div style="font-size: 0.78rem; color: var(--text-muted);">Preview any upcoming day & timed events</div>
+            </div>
+          </div>
+          <div class="onboarding-feature-item">
+            <div class="onboarding-feature-icon">👥</div>
+            <div>
+              <div style="font-weight: 600; font-size: 0.92rem;">Friend Comparator</div>
+              <div style="font-size: 0.78rem; color: var(--text-muted);">Instantly see who shares your classes</div>
+            </div>
+          </div>
+        </div>
+        <div class="onboarding-dots">${dotsHTML}</div>
+        <button class="weekend-primary-pill" style="width: 100%;" onclick="openOnboarding(2)">Get Started</button>
+      `;
+    } else if (step === 2) {
+      const rosterButtons = Object.keys(masterSchedules).map(key => {
+        const active = activeUser === key ? 'active' : '';
+        return `<div class="student-pill ${active}" style="padding: 9px 10px; font-size: 0.86rem;" onclick="selectOnboardingUser('${key}')">${masterSchedules[key].name}</div>`;
+      }).join('');
+
+      bodyHTML = `
+        <h2 class="onboarding-title">Choose Your Profile</h2>
+        <p class="onboarding-sub" style="margin-bottom: 14px;">Select your name and active semester to load your classes.</p>
+        <label>Student</label>
+        <div class="student-grid" style="margin-bottom: 16px; max-height: 220px; overflow-y: auto;">${rosterButtons}</div>
+        <label>Active Semester</label>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 18px;">
+          <button class="student-pill ${activeSemester === 's1' ? 'active' : ''}" onclick="selectOnboardingSemester('s1')">Semester 1</button>
+          <button class="student-pill ${activeSemester === 's2' ? 'active' : ''}" onclick="selectOnboardingSemester('s2')">Semester 2</button>
+        </div>
+        <div class="onboarding-dots">${dotsHTML}</div>
+        <div class="onboarding-nav-row">
+          <button class="acct-pill-btn" style="flex: 0.45;" onclick="openOnboarding(1)">Back</button>
+          <button class="weekend-primary-pill" style="flex: 1; padding: 13px 20px;" onclick="openOnboarding(3)">Next</button>
+        </div>
+      `;
+    } else if (step === 3) {
+      bodyHTML = `
+        <h2 class="onboarding-title">Appearance & Gestures</h2>
+        <p class="onboarding-sub">Pick your theme and learn two quick shortcuts.</p>
+        <label>Theme</label>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 16px;">
+          <button class="student-pill ${currentTheme === 'dark' ? 'active' : ''}" onclick="setTheme('dark'); openOnboarding(3);">🌙 Dark Mode</button>
+          <button class="student-pill ${currentTheme === 'light' ? 'active' : ''}" onclick="setTheme('light'); openOnboarding(3);">☀️ Light Mode</button>
+        </div>
+        <div class="onboarding-feature-list">
+          <div class="onboarding-feature-item">
+            <div class="onboarding-feature-icon">👆</div>
+            <div>
+              <div style="font-weight: 600; font-size: 0.88rem;">Tap the Day Pill (Top Right)</div>
+              <div style="font-size: 0.77rem; color: var(--text-muted);">Cycle Auto, Day 1, Day 2, or Weekend</div>
+            </div>
+          </div>
+          <div class="onboarding-feature-item">
+            <div class="onboarding-feature-icon">📝</div>
+            <div>
+              <div style="font-weight: 600; font-size: 0.88rem;">Tap Any Class Card</div>
+              <div style="font-size: 0.77rem; color: var(--text-muted);">Jot down notes & copy teacher TDSB emails</div>
+            </div>
+          </div>
+        </div>
+        <div class="onboarding-dots">${dotsHTML}</div>
+        <div class="onboarding-nav-row">
+          <button class="acct-pill-btn" style="flex: 0.45;" onclick="openOnboarding(2)">Back</button>
+          <button class="weekend-primary-pill" style="flex: 1; padding: 13px 20px;" onclick="openOnboarding(4)">Next</button>
+        </div>
+      `;
+    } else {
+      bodyHTML = `
+        <div class="onboarding-hero-badge" style="background: linear-gradient(135deg, #34C759 0%, #30B0C7 100%);">✓</div>
+        <h2 class="onboarding-title">You're All Set, ${escapeHTML(student.name)}!</h2>
+        <p class="onboarding-sub">Your timetable is ready for Semester ${activeSemester === 's1' ? '1' : '2'} in ${currentTheme === 'dark' ? 'Dark' : 'Light'} Mode.</p>
+        <div class="onboarding-feature-list">
+          <div class="onboarding-feature-item" style="justify-content: space-between;">
+            <span style="font-size: 0.86rem; color: var(--text-muted);">Profile</span>
+            <span style="font-weight: 700; font-size: 0.9rem;">${escapeHTML(student.name)}</span>
+          </div>
+          <div class="onboarding-feature-item" style="justify-content: space-between;">
+            <span style="font-size: 0.86rem; color: var(--text-muted);">Semester</span>
+            <span style="font-weight: 700; font-size: 0.9rem;">Semester ${activeSemester === 's1' ? '1' : '2'}</span>
+          </div>
+        </div>
+        <div class="onboarding-dots">${dotsHTML}</div>
+        <div class="onboarding-nav-row">
+          <button class="acct-pill-btn" style="flex: 0.45;" onclick="openOnboarding(3)">Back</button>
+          <button class="weekend-primary-pill" style="flex: 1; padding: 13px 20px;" onclick="completeOnboarding()">Launch Jupiter</button>
+        </div>
+      `;
+    }
+
+    overlay.innerHTML = `<div class="onboarding-card">${bodyHTML}</div>`;
+    overlay.classList.add('open');
+  }
+
+  function selectOnboardingUser(key) {
+    activeUser = key;
+    safeSetItem('jupiter_user_profile', key);
+    if (!selectedCompareUsers.includes(key)) {
+      selectedCompareUsers.unshift(key);
+    }
+    openOnboarding(2);
+  }
+
+  function selectOnboardingSemester(sem) {
+    activeSemester = sem;
+    compareSemester = sem;
+    safeSetItem('jupiter_semester', sem);
+    openOnboarding(2);
+  }
+
+  function completeOnboarding() {
+    safeSetItem('jupiter_onboarded', 'true');
+    document.getElementById('onboardingOverlay').classList.remove('open');
+    renderApp();
+  }
+
   function switchView(view) {
+    closeMenuPopover();
     currentView = view;
     document.querySelectorAll('.dock-group-btn, .dock-circle-btn').forEach(btn => btn.classList.remove('active'));
     if (view === 'schedule') document.getElementById('dockSchedule').classList.add('active');
     if (view === 'tasks') document.getElementById('dockTasks').classList.add('active');
-    if (view === 'search') document.getElementById('dockSearch').classList.add('active');
+    if (view === 'search') {
+      document.getElementById('dockSearch').classList.add('active');
+      if (!searchSelectedDateISO) searchSelectedDateISO = getTodayISO();
+    }
     renderApp();
   }
 
@@ -1359,6 +1762,146 @@
     const incompleteCount = tasks.filter(t => !t.completed).length;
     const dot = document.getElementById('taskNotificationDot');
     if (dot) dot.style.display = incompleteCount > 0 ? 'block' : 'none';
+  }
+
+  // Build a chronologically sorted timeline interleaving classes, Lunch, and custom events by time of day
+  function buildChronologicalDayTimeline({ student, dayNum, targetDateStr, showLiveProgress = false, showRemoveBtn = false }) {
+    const items = [];
+    const base = student.baseSchedule;
+    const order = (dayNum === 1) ? [0, 1, 2, 3] : [1, 0, 3, 2];
+
+    regularTimes.forEach((ts, i) => {
+      if (ts.slot === "Lunch") {
+        items.push({
+          kind: 'lunch',
+          sortMin: ts.startMin,
+          slotIndex: i,
+          ts
+        });
+      } else {
+        const classIdx = (i > 2) ? i - 1 : i;
+        const cIdx = order[classIdx];
+        const classObj = base[cIdx][activeSemester];
+        items.push({
+          kind: 'class',
+          sortMin: ts.startMin,
+          slotIndex: i,
+          ts,
+          classObj
+        });
+      }
+    });
+
+    const matchingEvents = customEvents.filter(ce => {
+      if (ce.date) return ce.date === targetDateStr;
+      if (ce.day === 'all') return true;
+      return ce.day === dayNum;
+    });
+
+    matchingEvents.forEach((ce, idx) => {
+      items.push({
+        kind: 'event',
+        sortMin: parseTimeToMinutes(ce.time),
+        slotIndex: 100 + idx,
+        eventObj: ce
+      });
+    });
+
+    items.sort((a, b) => (a.sortMin - b.sortMin) || (a.slotIndex - b.slotIndex));
+
+    return items.map(item => {
+      if (item.kind === 'lunch') {
+        const progress = showLiveProgress ? getPeriodProgress(item.ts.startMin, item.ts.endMin) : { active: false };
+        const badge = getSubjectBadge("Lunch");
+        return `
+          <div class="avec-card ${progress.active ? 'active-period' : ''}" style="cursor: default;">
+            <div class="class-header">
+              <div class="class-left">
+                <div class="emoji-badge" style="background: ${badge.bg};">${badge.emoji}</div>
+                <div class="class-title">Lunch</div>
+              </div>
+              <div class="class-time-wrap">
+                ${progress.active ? '<span class="now-badge">NOW</span>' : ''}
+                <span class="class-time">${item.ts.time}</span>
+              </div>
+            </div>
+            ${progress.active ? `
+              <div class="period-progress-wrap">
+                <div class="period-progress-meta">
+                  <span>In Progress</span>
+                  <span>${progress.minsLeft} min left</span>
+                </div>
+                <div class="period-progress-track">
+                  <div class="period-progress-fill" style="width: ${progress.pct}%;"></div>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      } else if (item.kind === 'class') {
+        const progress = showLiveProgress ? getPeriodProgress(item.ts.startMin, item.ts.endMin) : { active: false };
+        const c = item.classObj;
+        const badge = getSubjectBadge(c.title);
+        const classTasks = tasks.filter(t => t.classKey.toLowerCase() === c.title.toLowerCase() && !t.completed);
+
+        let cardHtml = `
+          <div class="avec-card ${progress.active ? 'active-period' : ''}" onclick="openClassDetailModal('${escapeJS(c.title)}', '${escapeJS(c.teacher)}', '${escapeJS(c.room)}')">
+            <div class="class-header">
+              <div class="class-left">
+                <div class="emoji-badge" style="background: ${badge.bg};">${badge.emoji}</div>
+                <div class="class-title">${escapeHTML(c.title)}</div>
+              </div>
+              <div class="class-time-wrap">
+                ${progress.active ? '<span class="now-badge">NOW</span>' : ''}
+                <span class="class-time">${item.ts.time}</span>
+              </div>
+            </div>
+            <div class="class-details">${escapeHTML(c.teacher)} | Room ${escapeHTML(c.room)}</div>
+            ${progress.active ? `
+              <div class="period-progress-wrap">
+                <div class="period-progress-meta">
+                  <span>In Progress</span>
+                  <span>${progress.minsLeft} min left</span>
+                </div>
+                <div class="period-progress-track">
+                  <div class="period-progress-fill" style="width: ${progress.pct}%;"></div>
+                </div>
+              </div>
+            ` : ''}
+        `;
+
+        if (classTasks.length > 0) {
+          cardHtml += `<div class="task-preview-list">`;
+          classTasks.forEach(t => {
+            cardHtml += `<div class="task-preview-item">${escapeHTML(t.title)}</div>`;
+          });
+          cardHtml += `</div>`;
+        }
+
+        cardHtml += `</div>`;
+        return cardHtml;
+      } else {
+        const ce = item.eventObj;
+        const subLabel = ce.date
+          ? `Date: ${ce.date}${ce.location ? ' | ' + ce.location : ''}`
+          : (ce.location || 'Custom Event');
+        return `
+          <div class="avec-card event-card" style="cursor: default;">
+            <div class="class-header">
+              <div class="class-left">
+                <div class="emoji-badge">${ce.emoji || '📅'}</div>
+                <div class="class-title">${escapeHTML(ce.title)}</div>
+              </div>
+              <div class="class-time-wrap">
+                <span class="class-time">${escapeHTML(ce.time)}</span>
+                ${showRemoveBtn ? `<button class="card-remove-btn" onclick="event.stopPropagation(); deleteEvent(${ce.id})" title="Remove Event">×</button>` : ''}
+              </div>
+            </div>
+            <div class="class-details">${escapeHTML(subLabel)}</div>
+          </div>
+        `;
+      }
+    }).join('');
   }
 
   function renderApp() {
@@ -1393,105 +1936,13 @@
         `;
       }
 
-      const targetDateStr = previewingMonday
-        ? formatDateToISO(getUpcomingMondayDate())
-        : todayStr;
-
-      const timeline = buildChronologicalDayTimeline(student, currentDayNum, targetDateStr, true);
-
-      timeline.forEach(item => {
-        if (item.kind === 'event') {
-          const ce = item.eventObj;
-          const subLabel = ce.date ? `Date: ${ce.date}${ce.location ? ' | ' + ce.location : ''}` : (ce.location || 'Custom Event');
-          html += `
-            <div class="avec-card" style="border-color: var(--accent-blue);">
-              <div class="class-header">
-                <div class="class-left">
-                  <div class="emoji-badge">${ce.emoji || '📅'}</div>
-                  <div class="class-title">${escapeHTML(ce.title)}</div>
-                </div>
-                <div class="class-time-wrap">
-                  <span class="class-time">${escapeHTML(ce.time)}</span>
-                  <button class="card-remove-btn" onclick="event.stopPropagation(); deleteEvent(${ce.id})" title="Remove Event">×</button>
-                </div>
-              </div>
-              <div class="class-details">${escapeHTML(subLabel)}</div>
-            </div>
-          `;
-        } else if (item.kind === 'lunch') {
-          const ts = item.ts;
-          const progress = getPeriodProgress(ts.startMin, ts.endMin);
-          const activeClass = progress.active ? 'active-period' : '';
-          const badge = getSubjectBadge("Lunch");
-          html += `
-            <div class="avec-card ${activeClass}">
-              <div class="class-header">
-                <div class="class-left">
-                  <div class="emoji-badge" style="background: ${badge.bg};">${badge.emoji}</div>
-                  <div class="class-title">Lunch</div>
-                </div>
-                <div class="class-time-wrap">
-                  ${progress.active ? '<span class="now-badge">NOW</span>' : ''}
-                  <span class="class-time">${ts.time}</span>
-                </div>
-              </div>
-              ${progress.active ? `
-                <div class="period-progress-wrap">
-                  <div class="period-progress-meta">
-                    <span>In Progress</span>
-                    <span>${progress.minsLeft} min left</span>
-                  </div>
-                  <div class="period-progress-track">
-                    <div class="period-progress-fill" style="width: ${progress.pct}%;"></div>
-                  </div>
-                </div>
-              ` : ''}
-            </div>
-          `;
-        } else if (item.kind === 'class') {
-          const ts = item.ts;
-          const classObj = item.classObj;
-          const progress = getPeriodProgress(ts.startMin, ts.endMin);
-          const activeClass = progress.active ? 'active-period' : '';
-          const badge = getSubjectBadge(classObj.title);
-          const classTasks = tasks.filter(t => t.classKey.toLowerCase() === classObj.title.toLowerCase() && !t.completed);
-
-          html += `
-            <div class="avec-card ${activeClass}" onclick="openClassDetailModal('${escapeJS(classObj.title)}', '${escapeJS(classObj.teacher)}', '${escapeJS(classObj.room)}')">
-              <div class="class-header">
-                <div class="class-left">
-                  <div class="emoji-badge" style="background: ${badge.bg};">${badge.emoji}</div>
-                  <div class="class-title">${escapeHTML(classObj.title)}</div>
-                </div>
-                <div class="class-time-wrap">
-                  ${progress.active ? '<span class="now-badge">NOW</span>' : ''}
-                  <span class="class-time">${ts.time}</span>
-                </div>
-              </div>
-              <div class="class-details">${escapeHTML(classObj.teacher)} | Room ${escapeHTML(classObj.room)}</div>
-              ${progress.active ? `
-                <div class="period-progress-wrap">
-                  <div class="period-progress-meta">
-                    <span>In Progress</span>
-                    <span>${progress.minsLeft} min left</span>
-                  </div>
-                  <div class="period-progress-track">
-                    <div class="period-progress-fill" style="width: ${progress.pct}%;"></div>
-                  </div>
-                </div>
-              ` : ''}
-          `;
-
-          if (classTasks.length > 0) {
-            html += `<div class="task-preview-list">`;
-            classTasks.forEach(t => {
-              html += `<div class="task-preview-item">${escapeHTML(t.title)}</div>`;
-            });
-            html += `</div>`;
-          }
-
-          html += `</div>`;
-        }
+      const targetDateStr = previewingMonday ? formatDateISO(getUpcomingMondayDate()) : todayStr;
+      html += buildChronologicalDayTimeline({
+        student,
+        dayNum: currentDayNum,
+        targetDateStr,
+        showLiveProgress: !previewingMonday,
+        showRemoveBtn: true
       });
 
       html += `</div>`;
@@ -1516,7 +1967,7 @@
                 <input type="checkbox" ${t.completed ? 'checked' : ''} onchange="toggleTask(${t.id})" style="width: 20px; height: 20px; cursor: pointer; flex-shrink: 0;" />
                 <div style="min-width: 0;">
                   <div style="font-weight: 600; text-decoration: ${t.completed ? 'line-through' : 'none'}; color: ${t.completed ? 'var(--text-muted)' : 'var(--text-main)'};">${escapeHTML(t.title)}</div>
-                  <div style="font-size: 0.76rem; color: var(--accent-blue); margin-top: 2px;">${escapeHTML(t.classKey)}</div>
+                  <div style="font-size: 0.76rem; color: var(--accent-text); margin-top: 2px;">${escapeHTML(t.classKey)}</div>
                 </div>
               </div>
               <button class="card-remove-btn" onclick="deleteTask(${t.id})" title="Delete Task">×</button>
@@ -1528,85 +1979,242 @@
       container.innerHTML = html;
 
     } else if (currentView === 'search') {
-      if (!searchSelectedDateISO) searchSelectedDateISO = getTodayISO();
-      const selDateObj = parseISOToLocalDate(searchSelectedDateISO);
-      const isSelToday = searchSelectedDateISO === getTodayISO();
-      const selDow = selDateObj.getDay();
-      const isSelWeekend = selDow === 0 || selDow === 6;
-      const selDayNum = getDayFromDateObj(selDateObj);
-      const formattedHeaderDate = selDateObj.toLocaleDateString('en-US', {
-        weekday: 'short',
-        month: 'short',
-        day: 'numeric',
-        year: selDateObj.getFullYear() !== new Date().getFullYear() ? 'numeric' : undefined
-      });
-      const dayBadgeLabel = isSelWeekend ? 'Weekend' : `Day ${selDayNum}`;
-
-      // Build 14-day upcoming strip anchored around today
-      const baseToday = new Date();
-      baseToday.setHours(0, 0, 0, 0);
-      let stripHTML = '';
-      for (let offset = -1; offset <= 13; offset++) {
-        const dObj = new Date(baseToday);
-        dObj.setDate(baseToday.getDate() + offset);
-        const iso = formatDateToISO(dObj);
-        const dowShort = dObj.toLocaleDateString('en-US', { weekday: 'short' });
-        const dNum = dObj.getDate();
-        const isWknd = dObj.getDay() === 0 || dObj.getDay() === 6;
-        const tag = isWknd ? 'WKND' : `D${getDayFromDateObj(dObj)}`;
-        const activeChip = iso === searchSelectedDateISO ? 'active' : '';
-        stripHTML += `
-          <div class="week-day-chip ${activeChip}" onclick="selectSearchDate('${iso}')">
-            <span class="week-chip-dow">${dowShort}</span>
-            <span class="week-chip-num">${dNum}</span>
-            <span class="week-chip-tag">${tag}</span>
-          </div>
-        `;
-      }
-
+      if (!searchSelectedDateISO) searchSelectedDateISO = todayStr;
       container.innerHTML = `
         <div class="avec-card" style="margin-bottom: 14px; cursor: default; padding: 16px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-            <label style="margin: 0;">📅 Explore Dates & Schedule</label>
-            ${!isSelToday ? `<button type="button" class="copy-chip-btn" onclick="selectSearchDate('${getTodayISO()}')">Today</button>` : `<span style="font-size: 0.72rem; font-weight: 600; color: var(--accent-blue);">Today</span>`}
-          </div>
-
-          <div class="date-flipper-bar">
-            <button type="button" class="date-nav-btn" onclick="stepSearchDate(-1)" title="Previous Day">‹</button>
-            <div class="date-center-pill" onclick="document.getElementById('hiddenSearchDatePicker').showPicker ? document.getElementById('hiddenSearchDatePicker').showPicker() : document.getElementById('hiddenSearchDatePicker').click()">
-              <div class="date-center-main">${escapeHTML(formattedHeaderDate)}</div>
-              <div class="date-center-sub">${dayBadgeLabel} • Tap to jump to date</div>
-              <input type="date" id="hiddenSearchDatePicker" value="${searchSelectedDateISO}" onchange="selectSearchDate(this.value)" style="position: absolute; opacity: 0; width: 100%; height: 100%; top: 0; left: 0; margin: 0; cursor: pointer;" />
-            </div>
-            <button type="button" class="date-nav-btn" onclick="stepSearchDate(1)" title="Next Day">›</button>
-          </div>
-
-          <div class="week-strip-scroll" style="margin-bottom: 14px;">
-            ${stripHTML}
-          </div>
-
-          <label>🔍 Search Tasks, Events & Classes</label>
-          <input type="text" id="searchInput" value="${escapeHTML(searchQueryText)}" style="margin-bottom: 0;" placeholder="Type to search tasks, events, teachers, or rooms..." oninput="filterSearch(this.value)" />
+          <label>Search Tasks, Events & Classes</label>
+          <input type="text" id="searchInput" style="margin-bottom: 14px;" value="${escapeHTML(searchQueryText)}" placeholder="Filter tasks, events, teachers, or rooms..." oninput="handleSearchQuery(this.value)" />
+          <div id="dateFlipperContainer"></div>
         </div>
         <div id="searchResults" class="card-stack"></div>
       `;
-      filterSearch(searchQueryText);
+      renderDateFlipperBar();
+      renderSearchViewContent();
     }
   }
 
-  function stepSearchDate(deltaDays) {
-    const current = parseISOToLocalDate(searchSelectedDateISO || getTodayISO());
-    current.setDate(current.getDate() + deltaDays);
-    searchSelectedDateISO = formatDateToISO(current);
-    renderApp();
+  // Future Date Flipper & 14-Day Strip
+  function renderDateFlipperBar() {
+    const container = document.getElementById('dateFlipperContainer');
+    if (!container) return;
+
+    const selectedDate = parseISODateLocal(searchSelectedDateISO);
+    const todayStr = getTodayISO();
+    const isToday = searchSelectedDateISO === todayStr;
+    const dow = selectedDate.getDay();
+    const isWknd = dow === 0 || dow === 6;
+    const dayNum = getDayFromDateObj(selectedDate);
+
+    const formattedHeader = selectedDate.toLocaleDateString('en-US', {
+      weekday: 'short',
+      month: 'short',
+      day: 'numeric'
+    });
+    const badgeSubtitle = isWknd
+      ? (isToday ? 'Today • Weekend' : 'Weekend')
+      : `${isToday ? 'Today • ' : ''}Day ${dayNum}`;
+
+    let chipsHTML = '';
+    const baseDate = parseISODateLocal(todayStr);
+    for (let offset = 0; offset < 14; offset++) {
+      const d = new Date(baseDate);
+      d.setDate(baseDate.getDate() + offset);
+      const iso = formatDateISO(d);
+      const isSelected = iso === searchSelectedDateISO;
+      const shortDay = d.toLocaleDateString('en-US', { weekday: 'short' }).slice(0, 3);
+      const dateNum = d.getDate();
+      const dDow = d.getDay();
+      const hasEvent = customEvents.some(ce => ce.date === iso);
+
+      chipsHTML += `
+        <button type="button" class="week-day-chip ${isSelected ? 'active' : ''}" onclick="setSearchDate('${iso}')">
+          <span style="font-size: 0.68rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase;">${shortDay}</span>
+          <span style="font-size: 0.92rem; font-weight: 700;">${dateNum}</span>
+          <span style="width: 5px; height: 5px; border-radius: 50%; background: ${hasEvent ? (isSelected ? '#FFFFFF' : 'var(--accent-text)') : (dDow === 0 || dDow === 6 ? 'transparent' : 'var(--text-muted)')}; opacity: ${hasEvent ? '1' : '0.35'};"></span>
+        </button>
+      `;
+    }
+
+    container.innerHTML = `
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+        <label style="margin: 0;">Flip Future Dates</label>
+        ${!isToday ? `<button type="button" class="copy-chip-btn" style="padding: 3px 9px; font-size: 0.7rem;" onclick="setSearchDate('${todayStr}')">Jump to Today</button>` : ''}
+      </div>
+      <div class="date-flipper-bar">
+        <button type="button" class="date-nav-btn" onclick="stepSearchDate(-1)" title="Previous Day">‹</button>
+        <div class="date-center-pill" onclick="document.getElementById('hiddenSearchDatePicker').showPicker ? document.getElementById('hiddenSearchDatePicker').showPicker() : document.getElementById('hiddenSearchDatePicker').click()">
+          <span class="date-center-main">${formattedHeader}</span>
+          <span class="date-center-sub">${badgeSubtitle}</span>
+          <input type="date" id="hiddenSearchDatePicker" value="${searchSelectedDateISO}" onchange="setSearchDate(this.value)" style="position: absolute; opacity: 0; pointer-events: none; width: 0; height: 0;" />
+        </div>
+        <button type="button" class="date-nav-btn" onclick="stepSearchDate(1)" title="Next Day">›</button>
+      </div>
+      <div class="week-strip-scroll">${chipsHTML}</div>
+    `;
   }
 
-  function selectSearchDate(isoStr) {
+  function stepSearchDate(deltaDays) {
+    const current = parseISODateLocal(searchSelectedDateISO || getTodayISO());
+    current.setDate(current.getDate() + deltaDays);
+    searchSelectedDateISO = formatDateISO(current);
+    renderDateFlipperBar();
+    renderSearchViewContent();
+  }
+
+  function setSearchDate(isoStr) {
     if (!isoStr) return;
     searchSelectedDateISO = isoStr;
-    renderApp();
+    renderDateFlipperBar();
+    renderSearchViewContent();
   }
 
+  function handleSearchQuery(val) {
+    searchQueryText = val;
+    renderSearchViewContent();
+  }
+
+  function renderSearchViewContent() {
+    const resultsContainer = document.getElementById('searchResults');
+    if (!resultsContainer) return;
+    const q = searchQueryText.toLowerCase().trim();
+    const student = masterSchedules[activeUser] || masterSchedules["christos"];
+
+    if (q) {
+      const matches = [];
+
+      tasks.forEach(t => {
+        if (t.title.toLowerCase().includes(q) || t.classKey.toLowerCase().includes(q)) {
+          matches.push({
+            type: t.completed ? 'Task (Completed)' : 'Task',
+            text: t.title,
+            sub: `Class: ${t.classKey}`,
+            jumpDate: null
+          });
+        }
+      });
+
+      customEvents.forEach(ce => {
+        const dateText = ce.date || (ce.day === 'all' ? 'Every Day' : `Day ${ce.day}`);
+        if (
+          ce.title.toLowerCase().includes(q) ||
+          (ce.location && ce.location.toLowerCase().includes(q)) ||
+          dateText.toLowerCase().includes(q)
+        ) {
+          matches.push({
+            type: `Event • ${dateText}`,
+            text: `${ce.emoji || '📅'} ${ce.title}`,
+            sub: `${ce.time}${ce.location ? ' | ' + ce.location : ''}`,
+            jumpDate: ce.date || null
+          });
+        }
+      });
+
+      student.baseSchedule.forEach((bs, idx) => {
+        ['s1', 's2'].forEach(sem => {
+          const c = bs[sem];
+          const email = formatTdsbEmail(c.teacher);
+          if (
+            c.title.toLowerCase().includes(q) ||
+            c.teacher.toLowerCase().includes(q) ||
+            c.room.toLowerCase().includes(q) ||
+            email.includes(q)
+          ) {
+            matches.push({
+              type: `Period ${idx + 1} (${sem.toUpperCase()})`,
+              text: c.title,
+              sub: `${c.teacher} (${email}) | Room ${c.room}`,
+              jumpDate: null
+            });
+          }
+        });
+      });
+
+      if (matches.length === 0) {
+        resultsContainer.innerHTML = `<div class="avec-card" style="text-align: center; color: var(--text-muted); cursor: default;">No matching tasks, events, or classes.</div>`;
+      } else {
+        resultsContainer.innerHTML = matches.map(m => `
+          <div class="avec-card" style="padding: 14px 18px; cursor: ${m.jumpDate ? 'pointer' : 'default'};" ${m.jumpDate ? `onclick="document.getElementById('searchInput').value=''; searchQueryText=''; setSearchDate('${m.jumpDate}')"` : ''}>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px;">
+              <span style="font-size: 0.72rem; font-weight: 700; color: var(--accent-text); text-transform: uppercase;">${escapeHTML(m.type)}</span>
+              ${m.jumpDate ? `<span style="font-size: 0.72rem; font-weight: 600; color: var(--accent-text);">Jump to date →</span>` : ''}
+            </div>
+            <div style="font-weight: 600; font-size: 0.98rem;">${escapeHTML(m.text)}</div>
+            <div style="font-size: 0.83rem; color: var(--text-muted); margin-top: 2px;">${escapeHTML(m.sub)}</div>
+          </div>
+        `).join('');
+      }
+      return;
+    }
+
+    const selectedDate = parseISODateLocal(searchSelectedDateISO);
+    const dow = selectedDate.getDay();
+    const isWknd = dow === 0 || dow === 6;
+    const dayNum = getDayFromDateObj(selectedDate);
+    const fullDateLabel = selectedDate.toLocaleDateString('en-US', {
+      weekday: 'long',
+      month: 'long',
+      day: 'numeric'
+    });
+
+    const dateEvents = customEvents
+      .filter(ce => {
+        if (ce.date) return ce.date === searchSelectedDateISO;
+        if (isWknd) return false;
+        if (ce.day === 'all') return true;
+        return ce.day === dayNum;
+      })
+      .sort((a, b) => parseTimeToMinutes(a.time) - parseTimeToMinutes(b.time));
+
+    if (isWknd) {
+      let wkndHtml = `
+        <div class="avec-card" style="text-align: center; padding: 26px 18px; cursor: default; background: var(--weekend-radial);">
+          <div style="font-size: 1.5rem; margin-bottom: 6px;">🌴</div>
+          <div style="font-weight: 700; font-size: 1.05rem;">${escapeHTML(fullDateLabel)}</div>
+          <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Weekend — No classes scheduled</div>
+        </div>
+      `;
+
+      dateEvents.forEach(ce => {
+        const subLabel = ce.date ? `Date: ${ce.date}${ce.location ? ' | ' + ce.location : ''}` : (ce.location || 'Custom Event');
+        wkndHtml += `
+          <div class="avec-card event-card" style="cursor: default;">
+            <div class="class-header">
+              <div class="class-left">
+                <div class="emoji-badge">${ce.emoji || '📅'}</div>
+                <div class="class-title">${escapeHTML(ce.title)}</div>
+              </div>
+              <div class="class-time-wrap">
+                <span class="class-time">${escapeHTML(ce.time)}</span>
+              </div>
+            </div>
+            <div class="class-details">${escapeHTML(subLabel)}</div>
+          </div>
+        `;
+      });
+
+      resultsContainer.innerHTML = wkndHtml;
+      return;
+    }
+
+    let html = `
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 2px 4px;">
+        <span style="font-size: 0.84rem; font-weight: 700; color: var(--text-main);">${escapeHTML(fullDateLabel)}</span>
+        <span style="font-size: 0.78rem; font-weight: 700; color: var(--accent-text); background: var(--accent-glow); padding: 3px 10px; border-radius: 999px;">Day ${dayNum}</span>
+      </div>
+    `;
+
+    html += buildChronologicalDayTimeline({
+      student,
+      dayNum,
+      targetDateStr: searchSelectedDateISO,
+      showLiveProgress: false,
+      showRemoveBtn: false
+    });
+
+    resultsContainer.innerHTML = html;
+  }
+
+  // Quick Class Notes & Teacher Details Drawer with TDSB Email & Copy Button
   function openClassDetailModal(title, teacher, room) {
     const sheet = document.getElementById('sheetContent');
     const noteKey = `${activeUser}_${activeSemester}_${title}`;
@@ -1629,7 +2237,7 @@
         <div style="font-weight: 600; font-size: 1rem; margin-top: 2px;">${escapeHTML(teacher)}</div>
         <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 1px;">Room ${escapeHTML(room)}</div>
         <div class="email-action-row">
-          <a href="mailto:${escapeHTML(teacherEmail)}" style="color: var(--accent-blue); text-decoration: none; font-size: 0.84rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">✉️ ${escapeHTML(teacherEmail)}</a>
+          <a href="mailto:${escapeHTML(teacherEmail)}" style="color: var(--accent-text); text-decoration: none; font-size: 0.84rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">✉️ ${escapeHTML(teacherEmail)}</a>
           <button type="button" class="copy-chip-btn" id="copyEmailBtn" onclick="copyTeacherEmail('${escapeJS(teacherEmail)}')">Copy</button>
         </div>
       </div>
@@ -1640,9 +2248,9 @@
       <label style="margin-top: 14px;">Tasks for ${escapeHTML(title)}</label>
       <div class="card-stack" style="margin-top: 6px;">
         ${subjectTasks.length === 0 ? '<div style="font-size: 0.85rem; color: var(--text-muted); padding: 8px 0;">No active tasks for this class.</div>' : subjectTasks.map(t => `
-          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; padding: 8px 12px; background: var(--card-bg); border: var(--card-border); border-radius: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; padding: 8px 12px; background: var(--card-bg); border: var(--card-border); border-radius: 14px;">
             <span style="text-decoration: ${t.completed ? 'line-through' : 'none'};">${escapeHTML(t.title)}</span>
-            <span style="font-size: 0.75rem; color: var(--accent-blue);">${t.completed ? 'Done' : 'Pending'}</span>
+            <span style="font-size: 0.75rem; color: var(--accent-text);">${t.completed ? 'Done' : 'Pending'}</span>
           </div>
         `).join('')}
       </div>
@@ -1671,30 +2279,160 @@
     safeSetItem('jupiter_notes', JSON.stringify(classNotes));
   }
 
+  // Floating Liquid Glass Context Popover Menu
+  function toggleMenuPopover() {
+    const popover = document.getElementById('floatingMenuPopover');
+    if (popover && popover.classList.contains('open')) {
+      closeMenuPopover();
+    } else {
+      openMenuSheet();
+    }
+  }
+
+  function closeMenuPopover() {
+    const popover = document.getElementById('floatingMenuPopover');
+    const backdrop = document.getElementById('menuPopoverBackdrop');
+    const dockMenuBtn = document.getElementById('dockMenu');
+    if (popover) popover.classList.remove('open');
+    if (backdrop) backdrop.classList.remove('open');
+    if (dockMenuBtn) dockMenuBtn.classList.remove('active');
+  }
+
   function openMenuSheet() {
+    closeSheets();
+    const popover = document.getElementById('floatingMenuPopover');
+    const backdrop = document.getElementById('menuPopoverBackdrop');
+    const dockMenuBtn = document.getElementById('dockMenu');
+
+    const incompleteTasksCount = tasks.filter(t => !t.completed).length;
+    const eventsCount = customEvents.length;
+    const notesCount = Object.values(classNotes).filter(v => String(v || '').trim().length > 0).length;
+
+    popover.innerHTML = `
+      <button type="button" class="popover-menu-row" onclick="closeMenuPopover(); switchView('schedule');">
+        <span class="popover-row-left">
+          <svg viewBox="0 0 24 24">
+            <rect x="4" y="4" width="16" height="16" rx="3"></rect>
+            <line x1="4" y1="9" x2="20" y2="9"></line>
+          </svg>
+          <span>Schedule</span>
+        </span>
+      </button>
+
+      <button type="button" class="popover-menu-row" onclick="closeMenuPopover(); switchView('tasks');">
+        <span class="popover-row-left">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15 14"></polyline>
+          </svg>
+          <span>Tasks</span>
+        </span>
+        <span class="popover-row-count">${incompleteTasksCount}</span>
+      </button>
+
+      <button type="button" class="popover-menu-row" onclick="closeMenuPopover(); openManageEventsSheet();">
+        <span class="popover-row-left">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Calendar Events</span>
+        </span>
+        <span class="popover-row-count">${eventsCount}</span>
+      </button>
+
+      <div class="popover-divider"></div>
+
+      <button type="button" class="popover-menu-row" onclick="closeMenuPopover(); openCompareModal();">
+        <span class="popover-row-left">
+          <svg viewBox="0 0 24 24">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>Compare Schedules</span>
+        </span>
+      </button>
+
+      <button type="button" class="popover-menu-row" onclick="closeMenuPopover(); openSavedNotesSheet();">
+        <span class="popover-row-left">
+          <svg viewBox="0 0 24 24">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <span>Class Notes</span>
+        </span>
+        <span class="popover-row-count">${notesCount}</span>
+      </button>
+
+      <div class="popover-divider"></div>
+
+      <button type="button" class="popover-menu-row" onclick="closeMenuPopover(); openNewModal('task');">
+        <span class="popover-row-left">
+          <svg viewBox="0 0 24 24">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+          </svg>
+          <span>New Task or Event</span>
+        </span>
+      </button>
+
+      <button type="button" class="popover-menu-row" onclick="closeMenuPopover(); openProfileSheet();">
+        <span class="popover-row-left">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Settings & Profile</span>
+        </span>
+      </button>
+    `;
+
+    backdrop.classList.add('open');
+    popover.classList.add('open');
+    if (dockMenuBtn) dockMenuBtn.classList.add('active');
+  }
+
+  function openSavedNotesSheet() {
     const sheet = document.getElementById('sheetContent');
-    sheet.innerHTML = `
+    const student = masterSchedules[activeUser] || masterSchedules["christos"];
+    const entries = student.baseSchedule.map(b => b[activeSemester]);
+
+    let html = `
       <div class="sheet-header">
-        <h3 class="sheet-title">Menu Bar</h3>
+        <h3 class="sheet-title">Class Notes</h3>
         <button class="close-btn" onclick="closeSheets()">×</button>
       </div>
-      <div style="display: flex; flex-direction: column; gap: 12px;">
-        <button class="menu-action-card" onclick="openManageEventsSheet()">
-          <div class="menu-action-icon">🗓️</div>
-          <div>
-            <div style="font-weight: 600; font-size: 1rem;">Manage Calendar Events</div>
-            <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">View, inspect, or remove standalone & repeating events</div>
-          </div>
-        </button>
-        <button class="menu-action-card" onclick="openCompareModal()">
-          <div class="menu-action-icon">👥</div>
-          <div>
-            <div style="font-weight: 600; font-size: 1rem;">Compare Schedules</div>
-            <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">See which friends share classes with ${masterSchedules[activeUser].name}</div>
-          </div>
-        </button>
-      </div>
+      <div class="card-stack">
     `;
+
+    entries.forEach(c => {
+      const noteKey = `${activeUser}_${activeSemester}_${c.title}`;
+      const noteText = (classNotes[noteKey] || '').trim();
+      const badge = getSubjectBadge(c.title);
+      html += `
+        <div class="avec-card" style="padding: 14px 16px;" onclick="openClassDetailModal('${escapeJS(c.title)}', '${escapeJS(c.teacher)}', '${escapeJS(c.room)}')">
+          <div class="class-header">
+            <div class="class-left">
+              <div class="emoji-badge" style="width: 34px; height: 34px; font-size: 1.05rem; background: ${badge.bg};">${badge.emoji}</div>
+              <div>
+                <div class="class-title" style="font-size: 0.98rem;">${escapeHTML(c.title)}</div>
+                <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">${noteText ? escapeHTML(noteText) : 'Tap to add notes...'}</div>
+              </div>
+            </div>
+            <span style="color: var(--text-muted); font-size: 1rem;">›</span>
+          </div>
+        </div>
+      `;
+    });
+
+    html += `</div>`;
+    sheet.innerHTML = html;
     document.getElementById('sheetOverlay').classList.add('open');
     sheet.classList.add('open');
   }
@@ -1738,10 +2476,12 @@
     sheet.classList.add('open');
   }
 
-  // Redesigned iOS Apple Account Style Profile / Settings Sheet (`CH`)
+  // Apple Account Style Profile & Settings Sheet ("CH")
+  // Note: Import data is positioned directly underneath Export data, above Send feedback
   function openProfileSheet() {
     const sheet = document.getElementById('sheetContent');
     const student = masterSchedules[activeUser] || masterSchedules["christos"];
+    const initials = student.name.slice(0, 2).toUpperCase();
 
     sheet.innerHTML = `
       <div class="sheet-header">
@@ -1749,56 +2489,86 @@
         <button class="close-btn" onclick="closeSheets()">×</button>
       </div>
 
-      <!-- Apple Account Header Card -->
-      <div class="apple-account-header">
-        <div class="apple-account-info">
-          <div class="apple-account-avatar">${student.name.slice(0, 2).toUpperCase()}</div>
+      <!-- Active Account Card -->
+      <div class="acct-user-card">
+        <div class="acct-user-left">
+          <div class="acct-avatar-lg">${initials}</div>
           <div>
-            <div class="apple-account-name">${escapeHTML(student.name)}</div>
-            <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">Semester ${activeSemester === 's1' ? '1' : '2'} • Active Profile</div>
+            <div style="font-weight: 700; font-size: 1.05rem;">${escapeHTML(student.name)}</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">Semester ${activeSemester === 's1' ? '1' : '2'} • ${currentTheme === 'dark' ? 'Dark' : 'Light'} Mode</div>
           </div>
         </div>
-        <div class="apple-account-check">✓</div>
+        <div class="acct-check-badge" title="Active Profile">✓</div>
       </div>
 
-      <!-- Quick Action Pills -->
-      <div class="apple-pill-row">
-        <button class="apple-action-pill" onclick="openAccountPickerModal()">Change account</button>
-        <button class="apple-action-pill" onclick="toggleSemesterFromProfile()">Change semesters</button>
+      <!-- Change Account & Change Semesters Pill Buttons -->
+      <div class="acct-pill-row">
+        <button class="acct-pill-btn" onclick="openChangeAccountSheet()">Change account</button>
+        <button class="acct-pill-btn" onclick="toggleSemesterQuick()">Change semesters</button>
       </div>
 
-      <!-- Stacked Settings & Data List (Import data directly beneath Export data) -->
-      <div class="apple-settings-list">
-        <button class="apple-settings-item" onclick="openAppearanceSettingsModal()">
-          <div class="apple-settings-left">
-            <span class="apple-settings-icon">⚙️</span>
+      <!-- Stacked Action List (Import data directly underneath Export data) -->
+      <div class="acct-menu-group">
+        <button class="acct-menu-row" onclick="openAppSettingsSheet()">
+          <div class="acct-menu-left">
+            <div class="acct-icon-box">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </div>
             <span>Settings</span>
           </div>
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--accent-blue); display: inline-block;"></span>
-            <span style="color: var(--text-muted);">›</span>
+          <div class="acct-menu-right">
+            <span class="acct-blue-dot"></span>
+            <span>›</span>
           </div>
         </button>
-        <button class="apple-settings-item" onclick="exportUserData()">
-          <div class="apple-settings-left">
-            <span class="apple-settings-icon">📤</span>
+
+        <button class="acct-menu-row" onclick="exportUserData()">
+          <div class="acct-menu-left">
+            <div class="acct-icon-box">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
             <span>Export data</span>
           </div>
-          <span style="color: var(--text-muted);">›</span>
+          <div class="acct-menu-right">
+            <span>›</span>
+          </div>
         </button>
-        <button class="apple-settings-item" onclick="document.getElementById('importFile').click()">
-          <div class="apple-settings-left">
-            <span class="apple-settings-icon">📥</span>
+
+        <button class="acct-menu-row" onclick="document.getElementById('importFile').click()">
+          <div class="acct-menu-left">
+            <div class="acct-icon-box">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+            </div>
             <span>Import data</span>
           </div>
-          <span style="color: var(--text-muted);">›</span>
+          <div class="acct-menu-right">
+            <span>›</span>
+          </div>
         </button>
-        <button class="apple-settings-item" onclick="openFeedbackModal()">
-          <div class="apple-settings-left">
-            <span class="apple-settings-icon">💬</span>
+
+        <button class="acct-menu-row" onclick="openFeedbackSheet()">
+          <div class="acct-menu-left">
+            <div class="acct-icon-box">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
             <span>Send feedback</span>
           </div>
-          <span style="color: var(--text-muted);">›</span>
+          <div class="acct-menu-right">
+            <span>›</span>
+          </div>
         </button>
       </div>
       <input type="file" id="importFile" style="display: none;" accept=".json" onchange="importUserData(event)" />
@@ -1807,15 +2577,18 @@
     sheet.classList.add('open');
   }
 
-  function openAccountPickerModal() {
+  function openChangeAccountSheet() {
     const sheet = document.getElementById('sheetContent');
     let html = `
       <div class="sheet-header">
-        <h3 class="sheet-title">Switch Account</h3>
-        <button class="close-btn" onclick="openProfileSheet()">←</button>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <button class="close-btn" onclick="openProfileSheet()" style="font-size: 1rem;">‹</button>
+          <h3 class="sheet-title">Change Account</h3>
+        </div>
+        <button class="close-btn" onclick="closeSheets()">×</button>
       </div>
       <label>Select Student Profile</label>
-      <div class="student-grid" style="margin-bottom: 20px;">
+      <div class="student-grid">
     `;
     for (const key in masterSchedules) {
       const active = activeUser === key ? 'active' : '';
@@ -1825,7 +2598,7 @@
     sheet.innerHTML = html;
   }
 
-  function toggleSemesterFromProfile() {
+  function toggleSemesterQuick() {
     activeSemester = activeSemester === 's1' ? 's2' : 's1';
     compareSemester = activeSemester;
     safeSetItem('jupiter_semester', activeSemester);
@@ -1833,50 +2606,77 @@
     renderApp();
   }
 
-  function openAppearanceSettingsModal() {
+  function openAppSettingsSheet() {
     const sheet = document.getElementById('sheetContent');
     sheet.innerHTML = `
       <div class="sheet-header">
-        <h3 class="sheet-title">Settings & Appearance</h3>
-        <button class="close-btn" onclick="openProfileSheet()">←</button>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <button class="close-btn" onclick="openProfileSheet()" style="font-size: 1rem;">‹</button>
+          <h3 class="sheet-title">Settings</h3>
+        </div>
+        <button class="close-btn" onclick="closeSheets()">×</button>
       </div>
-      <label>Theme Mode</label>
-      <button class="student-pill" style="width: 100%; margin-bottom: 16px;" onclick="toggleTheme(); openAppearanceSettingsModal();">
-        ${currentTheme === 'dark' ? '🌙 Dark Mode Active' : '☀️ Light Mode Active'}
-      </button>
+
+      <label>Appearance</label>
+      <div style="display: flex; gap: 8px; margin-bottom: 18px;">
+        <button class="student-pill ${currentTheme === 'dark' ? 'active' : ''}" style="flex: 1;" onclick="setTheme('dark'); openAppSettingsSheet(); renderApp();">🌙 Dark Mode</button>
+        <button class="student-pill ${currentTheme === 'light' ? 'active' : ''}" style="flex: 1;" onclick="setTheme('light'); openAppSettingsSheet(); renderApp();">☀️ Light Mode</button>
+      </div>
+
+      <label>Active Semester</label>
+      <div style="display: flex; gap: 8px; margin-bottom: 18px;">
+        <button class="student-pill ${activeSemester === 's1' ? 'active' : ''}" style="flex: 1;" onclick="switchSemester('s1')">Semester 1</button>
+        <button class="student-pill ${activeSemester === 's2' ? 'active' : ''}" style="flex: 1;" onclick="switchSemester('s2')">Semester 2</button>
+      </div>
 
       <label>Schedule Day Override</label>
-      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 16px;">
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 18px;">
         <button class="student-pill ${dayOverride === 'auto' ? 'active' : ''}" style="padding: 9px 4px; font-size: 0.8rem;" onclick="setDayOverrideMode('auto')">Auto</button>
         <button class="student-pill ${dayOverride === '1' ? 'active' : ''}" style="padding: 9px 4px; font-size: 0.8rem;" onclick="setDayOverrideMode('1')">Day 1</button>
         <button class="student-pill ${dayOverride === '2' ? 'active' : ''}" style="padding: 9px 4px; font-size: 0.8rem;" onclick="setDayOverrideMode('2')">Day 2</button>
         <button class="student-pill ${dayOverride === 'weekend' ? 'active' : ''}" style="padding: 9px 4px; font-size: 0.8rem;" onclick="setDayOverrideMode('weekend')">Weekend</button>
       </div>
+
+      <label>App Walkthrough</label>
+      <button class="student-pill" style="width: 100%;" onclick="openOnboarding(1)">🪐 Replay Onboarding</button>
     `;
   }
 
-  function openFeedbackModal() {
+  function openFeedbackSheet() {
     const sheet = document.getElementById('sheetContent');
     sheet.innerHTML = `
       <div class="sheet-header">
-        <h3 class="sheet-title">Send Feedback</h3>
-        <button class="close-btn" onclick="openProfileSheet()">←</button>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <button class="close-btn" onclick="openProfileSheet()" style="font-size: 1rem;">‹</button>
+          <h3 class="sheet-title">Send Feedback</h3>
+        </div>
+        <button class="close-btn" onclick="closeSheets()">×</button>
       </div>
-      <label>Your Feedback or Feature Request</label>
-      <textarea id="feedbackText" placeholder="Tell us what you'd like to improve in Jupiter..."></textarea>
-      <button class="primary-btn" onclick="submitFeedback()">Send Feedback</button>
+      <label>Feature Request or Bug Report</label>
+      <textarea id="feedbackText" placeholder="Tell us what feature or schedule tweak you want in Jupiter..."></textarea>
+      <button class="primary-btn" onclick="submitFeedbackNote()">Save Feedback Note</button>
     `;
   }
 
-  function submitFeedback() {
-    closeSheets();
+  function submitFeedbackNote() {
+    const txt = (document.getElementById('feedbackText').value || '').trim();
+    if (!txt) return;
+    const sheet = document.getElementById('sheetContent');
+    sheet.innerHTML = `
+      <div class="sheet-header">
+        <h3 class="sheet-title">Feedback Saved</h3>
+        <button class="close-btn" onclick="closeSheets()">×</button>
+      </div>
+      <p style="color: var(--text-muted); margin-bottom: 18px;">Thanks! Your note has been logged.</p>
+      <button class="primary-btn" onclick="openProfileSheet()">Back to Accounts</button>
+    `;
   }
 
   function setDayOverrideMode(mode) {
     previewingMonday = false;
     dayOverride = mode;
     safeSetItem('jupiter_day_override', mode);
-    openAppearanceSettingsModal();
+    openAppSettingsSheet();
     renderApp();
   }
 
@@ -1887,6 +2687,14 @@
       selectedCompareUsers.unshift(key);
     }
     openProfileSheet();
+    renderApp();
+  }
+
+  function switchSemester(sem) {
+    activeSemester = sem;
+    compareSemester = sem;
+    safeSetItem('jupiter_semester', sem);
+    openAppSettingsSheet();
     renderApp();
   }
 
@@ -1919,11 +2727,11 @@
           ${emojis.map(em => `<button type="button" class="emoji-choice ${selectedEventEmoji === em ? 'active' : ''}" onclick="selectedEventEmoji='${em}'; openNewModal('event');">${em}</button>`).join('')}
         </div>
         <label>Event Title</label>
-        <input type="text" id="newEventTitle" placeholder="e.g., Robotics Club or Dentist" />
+        <input type="text" id="newEventTitle" placeholder="e.g., Memorization Test or Robotics Club" />
         <label>Time</label>
-        <input type="text" id="newEventTime" placeholder="e.g., 3:15 PM" />
+        <input type="text" id="newEventTime" placeholder="e.g., 12:40 PM" />
         <label>Location / Room (Optional)</label>
-        <input type="text" id="newEventLocation" placeholder="e.g., Room 214" />
+        <input type="text" id="newEventLocation" placeholder="e.g., Room 200" />
         <label>Schedule Type</label>
         <select id="newEventScheduleType" onchange="toggleEventDateInput(this.value)">
           <option value="today">Today Only (${getTodayISO()})</option>
@@ -1934,7 +2742,7 @@
         </select>
         <div id="specificDateWrap" style="display: none;">
           <label>Select Date</label>
-          <input type="date" id="newEventDate" value="${getTodayISO()}" />
+          <input type="date" id="newEventDate" value="${searchSelectedDateISO || getTodayISO()}" />
         </div>
         <button class="primary-btn" onclick="saveNewEvent()">Add Event</button>
       `}
@@ -1999,7 +2807,12 @@
     customEvents.push(newEv);
     safeSetItem('jupiter_custom_events', JSON.stringify(customEvents));
     closeSheets();
-    switchView('schedule');
+    if (newEv.date && newEv.date !== getTodayISO()) {
+      searchSelectedDateISO = newEv.date;
+      switchView('search');
+    } else {
+      switchView('schedule');
+    }
   }
 
   function deleteEvent(id, stayInManager = false) {
@@ -2009,6 +2822,7 @@
     if (stayInManager) openManageEventsSheet();
   }
 
+  // Compare Schedules: Highlights ONLY friends matching the active user's class
   function openCompareModal() {
     const sheet = document.getElementById('sheetContent');
     const allKeys = Object.keys(masterSchedules);
@@ -2053,7 +2867,7 @@
         <div class="avec-card" style="padding: 14px 16px; cursor: default;">
           <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase;">
             <span>Period ${p + 1} • Your Class: ${myPeriod.title}</span>
-            ${matchingFriends.length > 0 ? `<span style="color: var(--accent-blue);">${matchingFriends.length} with you</span>` : ''}
+            ${matchingFriends.length > 0 ? `<span style="color: var(--accent-text);">${matchingFriends.length} with you</span>` : ''}
           </div>
           <div style="display: flex; flex-direction: column; gap: 6px;">
       `;
@@ -2067,8 +2881,8 @@
         const matchesActiveUser = !isSelf && pd.title === myPeriod.title && pd.room === myPeriod.room;
 
         html += `
-          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; padding: 6px 8px; border-radius: 10px; background: ${matchesActiveUser ? 'var(--accent-glow)' : (isSelf ? 'var(--badge-bg)' : 'transparent')};">
-            <span style="font-weight: ${isSelf || matchesActiveUser ? '700' : '500'}; width: 96px; color: ${matchesActiveUser ? 'var(--accent-blue)' : 'var(--text-main)'};">
+          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; padding: 6px 8px; border-radius: 12px; background: ${matchesActiveUser ? 'var(--accent-glow)' : (isSelf ? 'var(--badge-bg)' : 'transparent')};">
+            <span style="font-weight: ${isSelf || matchesActiveUser ? '700' : '500'}; width: 96px; color: ${matchesActiveUser ? 'var(--accent-text)' : 'var(--text-main)'};">
               ${sObj.name}${isSelf ? ' (You)' : ''}
             </span>
             <span style="flex: 1; text-align: center; font-weight: ${matchesActiveUser ? '700' : '400'};">${pd.title}</span>
@@ -2099,149 +2913,6 @@
       selectedCompareUsers.push(key);
     }
     openCompareModal();
-  }
-
-  function filterSearch(query) {
-    searchQueryText = query;
-    const resultsContainer = document.getElementById('searchResults');
-    if (!resultsContainer) return;
-    const q = query.toLowerCase().trim();
-    const student = masterSchedules[activeUser] || masterSchedules["christos"];
-
-    // When search bar is empty, render the complete chronological schedule & calendar events for the selected date
-    if (!q) {
-      const selISO = searchSelectedDateISO || getTodayISO();
-      const selDateObj = parseISOToLocalDate(selISO);
-      const dow = selDateObj.getDay();
-      const isWknd = dow === 0 || dow === 6;
-      const dayNum = getDayFromDateObj(selDateObj);
-      const timeline = buildChronologicalDayTimeline(student, dayNum, selISO, !isWknd);
-
-      let html = '';
-
-      if (isWknd) {
-        html += `
-          <div class="avec-card" style="text-align: center; padding: 24px 20px; cursor: default;">
-            <div style="font-size: 1.5rem; margin-bottom: 6px;">🌤️</div>
-            <div style="font-weight: 700; font-size: 1.02rem;">Weekend — No Regular Classes</div>
-            <div style="font-size: 0.83rem; color: var(--text-muted); margin-top: 3px;">
-              ${timeline.length === 0 ? 'No custom calendar events scheduled for this date.' : 'Showing your scheduled weekend events below.'}
-            </div>
-          </div>
-        `;
-      } else {
-        html += `<div style="font-size: 0.74rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; padding: 2px 4px 0 4px;">Day ${dayNum} Timeline (${activeSemester.toUpperCase()})</div>`;
-      }
-
-      timeline.forEach(item => {
-        if (item.kind === 'event') {
-          const ce = item.eventObj;
-          const repeatTag = ce.date ? `Date: ${ce.date}` : (ce.day === 'all' ? 'Repeats • Every School Day' : `Repeats • Day ${ce.day}`);
-          html += `
-            <div class="avec-card" style="border-color: var(--accent-blue); cursor: default;">
-              <div class="class-header">
-                <div class="class-left">
-                  <div class="emoji-badge">${ce.emoji || '📅'}</div>
-                  <div class="class-title">${escapeHTML(ce.title)}</div>
-                </div>
-                <div class="class-time-wrap">
-                  <span class="class-time">${escapeHTML(ce.time)}</span>
-                </div>
-              </div>
-              <div class="class-details">${escapeHTML(repeatTag)}${ce.location ? ' | ' + escapeHTML(ce.location) : ''}</div>
-            </div>
-          `;
-        } else if (item.kind === 'lunch') {
-          const badge = getSubjectBadge("Lunch");
-          html += `
-            <div class="avec-card" style="cursor: default;">
-              <div class="class-header">
-                <div class="class-left">
-                  <div class="emoji-badge" style="background: ${badge.bg};">${badge.emoji}</div>
-                  <div class="class-title">Lunch</div>
-                </div>
-                <div class="class-time-wrap">
-                  <span class="class-time">${item.ts.time}</span>
-                </div>
-              </div>
-            </div>
-          `;
-        } else if (item.kind === 'class') {
-          const classObj = item.classObj;
-          const badge = getSubjectBadge(classObj.title);
-          const classTasks = tasks.filter(t => t.classKey.toLowerCase() === classObj.title.toLowerCase() && !t.completed);
-
-          html += `
-            <div class="avec-card" onclick="openClassDetailModal('${escapeJS(classObj.title)}', '${escapeJS(classObj.teacher)}', '${escapeJS(classObj.room)}')">
-              <div class="class-header">
-                <div class="class-left">
-                  <div class="emoji-badge" style="background: ${badge.bg};">${badge.emoji}</div>
-                  <div class="class-title">${escapeHTML(classObj.title)}</div>
-                </div>
-                <div class="class-time-wrap">
-                  <span class="class-time">${item.ts.time}</span>
-                </div>
-              </div>
-              <div class="class-details">${escapeHTML(classObj.teacher)} | Room ${escapeHTML(classObj.room)}</div>
-              ${classTasks.length > 0 ? `
-                <div class="task-preview-list">
-                  ${classTasks.map(t => `<div class="task-preview-item">${escapeHTML(t.title)}</div>`).join('')}
-                </div>
-              ` : ''}
-            </div>
-          `;
-        }
-      });
-
-      resultsContainer.innerHTML = html;
-      return;
-    }
-
-    // Live cross-date search across all tasks, calendar events, and classes
-    const matches = [];
-
-    tasks.forEach(t => {
-      if (t.title.toLowerCase().includes(q) || t.classKey.toLowerCase().includes(q)) {
-        matches.push({ type: `Task • ${t.completed ? 'Completed' : 'Pending'}`, text: t.title, sub: `Class: ${t.classKey}` });
-      }
-    });
-
-    customEvents.forEach(ce => {
-      const dateText = ce.date || (ce.day === 'all' ? 'Every Day' : `Day ${ce.day}`);
-      if (ce.title.toLowerCase().includes(q) || (ce.location && ce.location.toLowerCase().includes(q)) || dateText.toLowerCase().includes(q)) {
-        matches.push({
-          type: `Calendar Event • ${dateText}`,
-          text: `${ce.emoji || '📅'} ${ce.title}`,
-          sub: `${ce.time}${ce.location ? ' | ' + ce.location : ''}`,
-          jumpDate: ce.date || null
-        });
-      }
-    });
-
-    student.baseSchedule.forEach((bs, idx) => {
-      ['s1', 's2'].forEach(sem => {
-        const c = bs[sem];
-        const email = formatTdsbEmail(c.teacher);
-        if (c.title.toLowerCase().includes(q) || c.teacher.toLowerCase().includes(q) || c.room.toLowerCase().includes(q) || email.includes(q)) {
-          matches.push({ type: `Period ${idx + 1} (${sem.toUpperCase()})`, text: c.title, sub: `${c.teacher} (${email}) | Room ${c.room}` });
-        }
-      });
-    });
-
-    if (matches.length === 0) {
-      resultsContainer.innerHTML = `<div class="avec-card" style="text-align: center; color: var(--text-muted); cursor: default;">No matching tasks, events, or classes found.</div>`;
-    } else {
-      resultsContainer.innerHTML = matches.map(m => `
-        <div class="avec-card" style="padding: 14px 18px; cursor: ${m.jumpDate ? 'pointer' : 'default'};" ${m.jumpDate ? `onclick="searchQueryText=''; selectSearchDate('${escapeJS(m.jumpDate)}')"` : ''}>
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px;">
-            <span style="font-size: 0.72rem; font-weight: 700; color: var(--accent-blue); text-transform: uppercase;">${escapeHTML(m.type)}</span>
-            ${m.jumpDate ? `<span style="font-size: 0.72rem; font-weight: 600; color: var(--accent-blue);">Jump to date →</span>` : ''}
-          </div>
-          <div style="font-weight: 600; font-size: 0.98rem;">${escapeHTML(m.text)}</div>
-          <div style="font-size: 0.83rem; color: var(--text-muted); margin-top: 2px;">${escapeHTML(m.sub)}</div>
-        </div>
-      `).join('');
-    }
   }
 
   function exportUserData() {
@@ -2280,7 +2951,7 @@
         }
         if (data.classNotes && typeof data.classNotes === 'object') {
           classNotes = data.classNotes;
-          safeSetItem('jupiter_notes', JSON.stringify(data.classNotes));
+          safeSetItem('jupiter_notes', JSON.stringify(classNotes));
         }
         if (data.profile && masterSchedules[data.profile]) {
           activeUser = data.profile;
@@ -2292,7 +2963,10 @@
         }
         closeSheets();
         renderApp();
-      } catch (err) {}
+      } catch (err) {
+        const sheet = document.getElementById('sheetContent');
+        sheet.innerHTML = `<div class="sheet-header"><h3 class="sheet-title">Restore Error</h3><button class="close-btn" onclick="closeSheets()">×</button></div><p style="color:var(--text-muted);">Invalid Jupiter backup file.</p>`;
+      }
     };
     reader.readAsText(file);
   }
@@ -2312,9 +2986,17 @@
   }
 
   function closeSheets() {
+    closeMenuPopover();
     document.getElementById('sheetOverlay').classList.remove('open');
     document.getElementById('sheetContent').classList.remove('open');
   }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeMenuPopover();
+      closeSheets();
+    }
+  });
 
   document.addEventListener('DOMContentLoaded', init);
 </script>
