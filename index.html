@@ -56,30 +56,6 @@
       --popover-glow: radial-gradient(circle at 68% 36%, rgba(29, 99, 184, 0.34) 0%, transparent 62%);
     }
 
-    :root[data-theme="dark"] {
-      --bg-color: #000000;
-      --card-bg: #1C1C1E;
-      --card-border: 1px solid rgba(255, 255, 255, 0.11);
-      --text-main: #FFFFFF;
-      --text-muted: rgba(255, 255, 255, 0.48);
-      --accent-blue: #0031DE;
-      --accent-text: #6B8EFF;
-      --pill-btn-bg: #0031DE;
-      --accent-glow: rgba(0, 49, 222, 0.24);
-      --weekend-radial: radial-gradient(circle at center, rgba(0, 49, 222, 0.34) 0%, rgba(0, 31, 148, 0.15) 45%, transparent 72%);
-      --badge-bg: rgba(255, 255, 255, 0.08);
-      --dock-bg: rgba(24, 24, 26, 0.9);
-      --dock-pill-active: rgba(255, 255, 255, 0.12);
-      --glass-blur: blur(28px) saturate(180%);
-      --modal-bg: rgba(28, 28, 30, 0.98);
-      --input-bg: rgba(255, 255, 255, 0.08);
-      --progress-track: rgba(0, 49, 222, 0.28);
-      --blur-fade: linear-gradient(to top, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.72) 52%, transparent 100%);
-      --divider-color: rgba(255, 255, 255, 0.09);
-      --popover-bg: rgba(28, 29, 33, 0.84);
-      --popover-glow: radial-gradient(circle at 68% 36%, rgba(0, 49, 222, 0.36) 0%, transparent 62%);
-    }
-
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -538,7 +514,7 @@
       position: fixed;
       bottom: calc(env(safe-area-inset-bottom, 12px) + 78px);
       left: max(18px, calc(50% - 196px));
-      width: 266px;
+      width: 274px;
       background: var(--popover-glow), var(--popover-bg);
       backdrop-filter: blur(32px) saturate(190%);
       -webkit-backdrop-filter: blur(32px) saturate(190%);
@@ -614,6 +590,15 @@
       height: 1px;
       background: var(--divider-color);
       margin: 5px 16px;
+    }
+
+    /* Search & Future Date Hub Controls */
+    .date-flipper-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
     .date-nav-btn {
@@ -980,37 +965,6 @@
       border-color: var(--text-main);
     }
 
-    .menu-action-card {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      width: 100%;
-      background: var(--card-bg);
-      border: var(--card-border);
-      border-radius: 22px;
-      padding: 14px 16px;
-      color: var(--text-main);
-      text-align: left;
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-
-    .menu-action-card:active {
-      transform: scale(0.98);
-    }
-
-    .menu-action-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      background: var(--badge-bg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      flex-shrink: 0;
-    }
-
     .emoji-picker-row {
       display: flex;
       gap: 8px;
@@ -1168,12 +1122,519 @@
       margin-top: 8px;
     }
 
+    /* ============================================================
+       iOS STANDBY MODE FULL-SCREEN OLED OVERLAY
+       ============================================================ */
+    .standby-overlay {
+      position: fixed;
+      inset: 0;
+      background: #000000;
+      color: #FFFFFF;
+      z-index: 600;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      padding: calc(env(safe-area-inset-top, 12px) + 10px) calc(env(safe-area-inset-right, 16px) + 14px) calc(env(safe-area-inset-bottom, 12px) + 10px) calc(env(safe-area-inset-left, 16px) + 14px);
+      overflow: hidden;
+      user-select: none;
+      touch-action: manipulation;
+      --sb-accent: #5E9EFF;
+      --sb-accent-2: #30D158;
+      --sb-accent-warm: #FF9F0A;
+      --sb-accent-soft: rgba(94, 158, 255, 0.2);
+      --sb-card-bg: #121214;
+      --sb-card-border: rgba(255, 255, 255, 0.1);
+      --sb-muted: rgba(255, 255, 255, 0.48);
+      --sb-tick-dim: rgba(255, 255, 255, 0.22);
+      --sb-tick-lit: #FFFFFF;
+      transition: color 0.25s ease;
+    }
+
+    .standby-overlay * {
+      touch-action: manipulation;
+    }
+
+    .standby-overlay.open {
+      display: flex;
+    }
+
+    /* StandBy Accent Themes */
+    .standby-overlay[data-sb-tint="blue"] {
+      --sb-accent: #5E9EFF;
+      --sb-accent-2: #30D158;
+      --sb-accent-warm: #FF9F0A;
+      --sb-accent-soft: rgba(94, 158, 255, 0.2);
+    }
+
+    .standby-overlay[data-sb-tint="red"] {
+      color: #FF3B30;
+      --sb-accent: #FF453A;
+      --sb-accent-2: #FF453A;
+      --sb-accent-warm: #FF6961;
+      --sb-accent-soft: rgba(255, 59, 48, 0.2);
+      --sb-card-bg: #120303;
+      --sb-card-border: rgba(255, 59, 48, 0.24);
+      --sb-muted: rgba(255, 69, 58, 0.58);
+      --sb-tick-dim: rgba(255, 59, 48, 0.24);
+      --sb-tick-lit: #FF3B30;
+    }
+
+    .standby-overlay[data-sb-tint="red"] .sb-subject-glyph {
+      filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(5);
+    }
+
+    .standby-overlay[data-sb-tint="red"] .sb-task-check.checked {
+      color: #000000;
+    }
+
+    .standby-overlay[data-sb-tint="amber"] {
+      --sb-accent: #FF9F0A;
+      --sb-accent-2: #FFD60A;
+      --sb-accent-warm: #FF9F0A;
+      --sb-accent-soft: rgba(255, 159, 10, 0.22);
+    }
+
+    .standby-overlay[data-sb-tint="green"] {
+      --sb-accent: #30D158;
+      --sb-accent-2: #30D158;
+      --sb-accent-warm: #63E6E2;
+      --sb-accent-soft: rgba(48, 209, 88, 0.2);
+    }
+
+    .standby-overlay[data-sb-tint="purple"] {
+      --sb-accent: #BF5AF2;
+      --sb-accent-2: #5E9EFF;
+      --sb-accent-warm: #FF375F;
+      --sb-accent-soft: rgba(191, 90, 242, 0.22);
+    }
+
+    .standby-overlay[data-sb-tint="white"] {
+      --sb-accent: #FFFFFF;
+      --sb-accent-2: #FFFFFF;
+      --sb-accent-warm: rgba(255, 255, 255, 0.85);
+      --sb-accent-soft: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Two-Column Side-by-Side Desk Layout */
+    .sb-split-grid {
+      width: 100%;
+      max-width: 980px;
+      height: 100%;
+      max-height: 540px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(16px, 4vw, 42px);
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (orientation: portrait) and (max-width: 540px) {
+      .sb-split-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+        max-height: 760px;
+        gap: 14px;
+      }
+    }
+
+    .sb-stack-col {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 30px;
+    }
+
+    .sb-stack-viewport {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+    }
+
+    .sb-stack-viewport.flip-anim {
+      animation: sbWidgetFlipIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes sbWidgetFlipIn {
+      0% {
+        opacity: 0.28;
+        transform: translateY(18px) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Subtle Vertical Edge Pagination Dots */
+    .sb-edge-dots {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .sb-edge-dots.left {
+      left: 2px;
+    }
+
+    .sb-edge-dots.right {
+      right: 2px;
+    }
+
+    .sb-edge-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      transition: all 0.22s ease;
+    }
+
+    .sb-edge-dot.active {
+      height: 14px;
+      background: var(--sb-accent);
+    }
+
+    /* Left Face 1: Date & Digital Time */
+    .sb-face-datetime {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      cursor: pointer;
+    }
+
+    .sb-date-eyebrow {
+      font-size: clamp(0.88rem, 2.1vw, 1.15rem);
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--sb-accent);
+      margin-bottom: 6px;
+    }
+
+    .sb-time-digits-lg {
+      font-size: clamp(4.4rem, 13vw, 7.6rem);
+      font-weight: 800;
+      letter-spacing: -3.5px;
+      line-height: 0.94;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: baseline;
+    }
+
+    .sb-colon {
+      display: inline-block;
+      margin: 0 2px;
+      transition: opacity 0.25s ease;
+    }
+
+    .sb-colon.dim {
+      opacity: 0.32;
+    }
+
+    /* Left Face 2: Digital Squircle with 60 Radiating Second Ticks */
+    .sb-face-squircle-clock {
+      position: relative;
+      width: clamp(190px, 34vh, 250px);
+      height: clamp(190px, 34vh, 250px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .sb-squircle-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .sb-squircle-time {
+      position: relative;
+      z-index: 2;
+      font-size: clamp(3.1rem, 6.8vw, 4.35rem);
+      font-weight: 800;
+      letter-spacing: -2.8px;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 24px;
+    }
+
+    /* Left Face 3: Clean iOS Analog Clock */
+    .sb-face-analog {
+      position: relative;
+      width: min(76vw, 44vh, 286px);
+      height: min(76vw, 44vh, 286px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Right Face 1: Up Next / Current Class (Screenshot Layout) */
+    .sb-face-upnext {
+      width: 100%;
+      max-width: 390px;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(14px, 3vh, 22px);
+    }
+
+    .sb-upnext-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sb-upnext-status-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .sb-status-pill-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--sb-accent-warm);
+      flex-shrink: 0;
+    }
+
+    .sb-status-label {
+      font-size: clamp(0.84rem, 1.9vw, 1rem);
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--sb-muted);
+    }
+
+    .sb-countdown-timer {
+      font-size: clamp(1.1rem, 2.7vw, 1.45rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.4px;
+      color: var(--sb-accent-2);
+    }
+
+    .sb-upnext-subject-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sb-subject-glyph {
+      font-size: clamp(1.85rem, 4.4vw, 2.45rem);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .sb-subject-title {
+      font-size: clamp(1.75rem, 4.4vw, 2.45rem);
+      font-weight: 700;
+      letter-spacing: -0.6px;
+      line-height: 1.08;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sb-upnext-details {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .sb-when-line {
+      font-size: clamp(1.02rem, 2.4vw, 1.28rem);
+      font-weight: 600;
+      letter-spacing: -0.2px;
+    }
+
+    .sb-when-day {
+      color: var(--sb-accent-warm);
+    }
+
+    .sb-room-line {
+      font-size: clamp(0.98rem, 2.2vw, 1.2rem);
+      font-weight: 500;
+      color: var(--sb-muted);
+    }
+
+    /* Right Face 2: Upcoming Tasks Widget */
+    .sb-face-tasks {
+      width: 100%;
+      max-width: 390px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .sb-tasks-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sb-tasks-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--sb-accent);
+    }
+
+    .sb-tasks-count {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--sb-muted);
+    }
+
+    .sb-task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+
+    .sb-task-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 10px;
+      background: var(--sb-card-bg);
+      border: 1px solid var(--sb-card-border);
+      cursor: pointer;
+      border-radius: 16px;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .sb-task-row:active {
+      transform: scale(0.985);
+    }
+
+    .sb-task-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--sb-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.76rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+
+    .sb-task-check.checked {
+      background: var(--sb-accent);
+      border-color: var(--sb-accent);
+      color: #000000;
+    }
+
+    /* Ephemeral Entry Guide Toast & Tint Pill */
+    .sb-entry-toast {
+      position: fixed;
+      bottom: calc(env(safe-area-inset-bottom, 14px) + 14px);
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      width: calc(100% - 32px);
+      max-width: 440px;
+      background: rgba(28, 29, 34, 0.88);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 22px;
+      padding: 12px 16px;
+      color: #FFFFFF;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+      z-index: 620;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+    }
+
+    .sb-entry-toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    .sb-toast-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      line-height: 1.32;
+    }
+
+    .sb-toast-row + .sb-toast-row {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .sb-tint-pill {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 12px) + 12px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: rgba(28, 29, 34, 0.88);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: var(--sb-accent);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 625;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .sb-tint-pill.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     /* Progressive Continuous Squircle Curve Support */
     @supports (corner-shape: squircle) {
       .avec-card,
       .emoji-badge,
-      .menu-action-card,
-      .menu-action-icon,
       .acct-user-card,
       .acct-menu-group,
       .acct-icon-box,
@@ -1188,6 +1649,8 @@
       .onboarding-hero-badge,
       .onboarding-feature-item,
       .onboarding-feature-icon,
+      .sb-task-row,
+      .sb-entry-toast,
       input[type="text"],
       input[type="date"],
       select,
@@ -1229,7 +1692,7 @@
       </svg>
       <span class="task-dot" id="taskNotificationDot" style="display: none;"></span>
     </button>
-    <button class="dock-group-btn" id="dockMenu" onclick="openMenuSheet()" title="Menu Bar">
+    <button class="dock-group-btn" id="dockMenu" onclick="toggleMenuPopover()" title="Menu Bar">
       <svg width="20" height="20" viewBox="0 0 24 24">
         <polyline points="8 9 12 5 16 9"></polyline>
         <polyline points="8 15 12 19 16 15"></polyline>
@@ -1266,6 +1729,9 @@
 
 <!-- Full-Screen First-Time Onboarding Modal -->
 <div class="onboarding-overlay" id="onboardingOverlay"></div>
+
+<!-- Full-Screen iOS StandBy Mode Overlay -->
+<div class="standby-overlay" id="standbyOverlay" data-sb-tint="blue" onpointerup="handleStandByOverlayTap(event)"></div>
 
 <script>
   // Dual-Layer Persistent Storage (localStorage + IndexedDB + in-memory fallback)
@@ -1323,7 +1789,8 @@
         'jupiter_semester',
         'jupiter_day_override',
         'jupiter_notes',
-        'jupiter_onboarded'
+        'jupiter_onboarded',
+        'jupiter_standby_tint'
       ];
       for (const k of keys) {
         if (!safeGetItem(k)) {
@@ -1361,7 +1828,7 @@
   let selectedCompareUsers = ["christos", "stella", "aaliyah", "christopher", "michelle", "moshe", "robin"];
   let selectedEventEmoji = '📅';
 
-  // Day override: 'auto' (uses real calendar day; shows Weekend view on Sat/Sun), '1', '2', or 'weekend'
+  // Day override: 'auto', '1', '2', or 'weekend'
   let dayOverride = safeGetItem('jupiter_day_override') || 'auto';
   let previewingMonday = false;
 
@@ -1371,6 +1838,33 @@
 
   // Onboarding Step State
   let onboardingStep = 1;
+
+  // StandBy Mode State
+  const standByTints = [
+    { id: 'blue', label: 'Jupiter Blue' },
+    { id: 'red', label: 'Night Red' },
+    { id: 'amber', label: 'Warm Amber' },
+    { id: 'green', label: 'Emerald' },
+    { id: 'purple', label: 'Cosmic Purple' },
+    { id: 'white', label: 'Pure White' }
+  ];
+  let standByTint = safeGetItem('jupiter_standby_tint') || 'blue';
+  let standByOpen = false;
+  let standByTimer = null;
+  let standByToastTimer = null;
+  let standByTintPillTimer = null;
+  let standByClockTapTimer = null;
+  let lastStandByTapTime = 0;
+  let lastStandByTapPos = { x: 0, y: 0 };
+
+  // StandBy Vertical Widget Stack Indices:
+  // Left: 0 = Date & Time, 1 = Digital Squircle (Seconds Ring), 2 = Analog Clock
+  // Right: 0 = Next Class / In Progress, 1 = Upcoming Tasks
+  let standByLeftIndex = 0;
+  let standByRightIndex = 0;
+  let standByLastFlipSide = null;
+  let sbGestureState = { side: null, startX: 0, startY: 0, active: false };
+  let sbWheelLock = { left: 0, right: 0 };
 
   let tasks = parseJSONSafe(safeGetItem('jupiter_tasks'), []);
   let customEvents = parseJSONSafe(safeGetItem('jupiter_custom_events'), []);
@@ -1435,7 +1929,7 @@
     { slot: "Period 4", time: "2:00 PM", startMin: 14 * 60, endMin: 15 * 60 + 15 }
   ];
 
-  // Parse human time strings (e.g. "12:40 PM", "9:00 AM", "14:15") into minutes since midnight for chronological sorting
+  // Parse human time strings (e.g. "12:40 PM", "9:00 AM", "14:15") into minutes since midnight
   function parseTimeToMinutes(timeStr) {
     if (!timeStr) return 24 * 60;
     const clean = String(timeStr).trim().toUpperCase();
@@ -1477,6 +1971,16 @@
     const mon = new Date(now);
     mon.setDate(now.getDate() + daysToAdd);
     return mon;
+  }
+
+  function getNextSchoolDayObj() {
+    const now = new Date();
+    const next = new Date(now);
+    next.setDate(now.getDate() + 1);
+    while (next.getDay() === 0 || next.getDay() === 6) {
+      next.setDate(next.getDate() + 1);
+    }
+    return next;
   }
 
   function isRealWeekend() {
@@ -1551,7 +2055,7 @@
     document.documentElement.setAttribute('data-theme', theme);
     safeSetItem('jupiter_theme', theme);
     const meta = document.getElementById('metaThemeColor');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#000000' : '#F4F3EF');
+    if (meta) meta.setAttribute('content', standByOpen || theme === 'dark' ? '#000000' : '#F4F3EF');
   }
 
   function toggleTheme() {
@@ -1564,6 +2068,7 @@
     activeSemester = safeGetItem('jupiter_semester') || activeSemester;
     currentTheme = safeGetItem('jupiter_theme') || currentTheme;
     dayOverride = safeGetItem('jupiter_day_override') || dayOverride;
+    standByTint = safeGetItem('jupiter_standby_tint') || standByTint;
     tasks = parseJSONSafe(safeGetItem('jupiter_tasks'), tasks);
     customEvents = parseJSONSafe(safeGetItem('jupiter_custom_events'), customEvents);
     classNotes = parseJSONSafe(safeGetItem('jupiter_notes'), classNotes);
@@ -1580,8 +2085,618 @@
     }
 
     setInterval(() => {
-      if (currentView === 'schedule' && !isWeekendActive()) renderApp();
+      if (currentView === 'schedule' && !isWeekendActive() && !standByOpen) renderApp();
     }, 15000);
+  }
+
+  // ============================================================
+  // iOS STANDBY MODE LOGIC & REAL-TIME WIDGET ENGINE
+  // ============================================================
+  function enterStandByMode() {
+    closeMenuPopover();
+    closeSheets();
+    standByOpen = true;
+    lastStandByTapTime = 0;
+    const overlay = document.getElementById('standbyOverlay');
+    const meta = document.getElementById('metaThemeColor');
+    if (meta) meta.setAttribute('content', '#000000');
+
+    overlay.setAttribute('data-sb-tint', standByTint);
+    overlay.classList.add('open');
+    renderStandByScreen(true);
+
+    if (standByTimer) clearInterval(standByTimer);
+    standByTimer = setInterval(() => renderStandByScreen(false), 1000);
+  }
+
+  function exitStandByMode() {
+    standByOpen = false;
+    lastStandByTapTime = 0;
+    const overlay = document.getElementById('standbyOverlay');
+    if (overlay) overlay.classList.remove('open');
+    if (standByTimer) {
+      clearInterval(standByTimer);
+      standByTimer = null;
+    }
+    if (standByToastTimer) {
+      clearTimeout(standByToastTimer);
+      standByToastTimer = null;
+    }
+    if (standByTintPillTimer) {
+      clearTimeout(standByTintPillTimer);
+      standByTintPillTimer = null;
+    }
+    if (standByClockTapTimer) {
+      clearTimeout(standByClockTapTimer);
+      standByClockTapTimer = null;
+    }
+    const meta = document.getElementById('metaThemeColor');
+    if (meta) meta.setAttribute('content', currentTheme === 'dark' ? '#000000' : '#F4F3EF');
+  }
+
+  // Unified double-tap exit detector (works reliably across iOS Safari, Android, and desktop)
+  function handleStandByOverlayTap(e) {
+    if (!standByOpen) return;
+    if (e && e.target && e.target.closest('.sb-task-row')) return;
+
+    const now = Date.now();
+    const x = e && typeof e.clientX === 'number' ? e.clientX : 0;
+    const y = e && typeof e.clientY === 'number' ? e.clientY : 0;
+    const dt = now - lastStandByTapTime;
+    const dist = Math.hypot(x - lastStandByTapPos.x, y - lastStandByTapPos.y);
+
+    if (dt > 0 && dt <= 340 && dist <= 44) {
+      if (standByClockTapTimer) {
+        clearTimeout(standByClockTapTimer);
+        standByClockTapTimer = null;
+      }
+      lastStandByTapTime = 0;
+      exitStandByMode();
+      return;
+    }
+
+    lastStandByTapTime = now;
+    lastStandByTapPos = { x, y };
+  }
+
+  function handleStandByClockTap(e) {
+    if (standByClockTapTimer) {
+      clearTimeout(standByClockTapTimer);
+      standByClockTapTimer = null;
+      return;
+    }
+    standByClockTapTimer = setTimeout(() => {
+      standByClockTapTimer = null;
+      if (standByOpen) cycleStandByTint();
+    }, 260);
+  }
+
+  function showStandByStatusPill(text) {
+    const pill = document.getElementById('sbTintPill');
+    if (!pill) return;
+    pill.textContent = text;
+    pill.classList.add('visible');
+    if (standByTintPillTimer) clearTimeout(standByTintPillTimer);
+    standByTintPillTimer = setTimeout(() => {
+      const p = document.getElementById('sbTintPill');
+      if (p) p.classList.remove('visible');
+    }, 1500);
+  }
+
+  function cycleStandByTint(e) {
+    if (e) e.stopPropagation();
+    const idx = standByTints.findIndex(t => t.id === standByTint);
+    const next = standByTints[(idx + 1) % standByTints.length];
+    standByTint = next.id;
+    safeSetItem('jupiter_standby_tint', standByTint);
+
+    const overlay = document.getElementById('standbyOverlay');
+    if (overlay) overlay.setAttribute('data-sb-tint', standByTint);
+    showStandByStatusPill(`Accent: ${next.label}`);
+  }
+
+  function flipStandByWidget(side, direction = 1) {
+    if (side === 'left') {
+      standByLeftIndex = (standByLeftIndex + direction + 3) % 3;
+      const labels = ['Date & Time', 'Digital Squircle', 'Analog Clock'];
+      showStandByStatusPill(labels[standByLeftIndex]);
+    } else if (side === 'right') {
+      standByRightIndex = (standByRightIndex + direction + 2) % 2;
+      const labels = ['Up Next Class', 'Upcoming Tasks'];
+      showStandByStatusPill(labels[standByRightIndex]);
+    }
+    standByLastFlipSide = side;
+    renderStandByScreen(false);
+    standByLastFlipSide = null;
+  }
+
+  function handleStandByPointerDown(side, e) {
+    if (e.target && e.target.closest('.sb-task-row, .sb-entry-toast')) return;
+    const pt = e.touches ? e.touches[0] : e;
+    sbGestureState = {
+      side,
+      startX: pt.clientX,
+      startY: pt.clientY,
+      active: true
+    };
+  }
+
+  function handleStandByPointerUp(side, e) {
+    if (!sbGestureState.active || sbGestureState.side !== side) return;
+    const pt = e.changedTouches ? e.changedTouches[0] : e;
+    const dx = pt.clientX - sbGestureState.startX;
+    const dy = pt.clientY - sbGestureState.startY;
+    sbGestureState.active = false;
+
+    if (Math.abs(dy) > 34 && Math.abs(dy) > Math.abs(dx)) {
+      lastStandByTapTime = 0;
+      if (standByClockTapTimer) {
+        clearTimeout(standByClockTapTimer);
+        standByClockTapTimer = null;
+      }
+      flipStandByWidget(side, dy < 0 ? 1 : -1);
+    } else if (side === 'left' && Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+      lastStandByTapTime = 0;
+      if (standByClockTapTimer) {
+        clearTimeout(standByClockTapTimer);
+        standByClockTapTimer = null;
+      }
+      cycleStandByTint(e);
+    }
+  }
+
+  function handleStandByWheel(side, e) {
+    e.preventDefault();
+    if (Math.abs(e.deltaY) < 18) return;
+    const now = Date.now();
+    if (now - sbWheelLock[side] < 360) return;
+    sbWheelLock[side] = now;
+    flipStandByWidget(side, e.deltaY > 0 ? 1 : -1);
+  }
+
+  function dismissStandByEntryToast(e) {
+    if (e) e.stopPropagation();
+    const toast = document.getElementById('sbEntryToast');
+    if (toast) toast.classList.remove('visible');
+    if (standByToastTimer) {
+      clearTimeout(standByToastTimer);
+      standByToastTimer = null;
+    }
+  }
+
+  function toggleTaskFromStandBy(id, e) {
+    if (e) e.stopPropagation();
+    tasks = tasks.map(t => t.id === id ? { ...t, completed: !t.completed } : t);
+    safeSetItem('jupiter_tasks', JSON.stringify(tasks));
+    renderStandByScreen(false);
+    renderApp();
+  }
+
+  function formatLiveMMSS(diffMinutesFloat) {
+    const totalSecs = Math.max(0, Math.floor(diffMinutesFloat * 60));
+    const hrs = Math.floor(totalSecs / 3600);
+    const mins = Math.floor((totalSecs % 3600) / 60);
+    const secs = totalSecs % 60;
+    if (hrs > 0) {
+      return `${hrs}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+    return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  }
+
+  function formatCompactTimeLower(timeLabel) {
+    return String(timeLabel || '').replace(/\s+/g, '').toLowerCase();
+  }
+
+  function getStandByScheduleSnapshot() {
+    const student = masterSchedules[activeUser] || masterSchedules["christos"];
+    const now = new Date();
+    const currentMin = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+    const todayStr = getTodayISO();
+    const weekend = isWeekendActive();
+    const dayNum = getEffectiveDayNumber();
+
+    const entries = [];
+    if (!weekend) {
+      const base = student.baseSchedule;
+      const order = (dayNum === 1) ? [0, 1, 2, 3] : [1, 0, 3, 2];
+      regularTimes.forEach((ts, i) => {
+        if (ts.slot === "Lunch") {
+          entries.push({
+            kind: 'lunch',
+            title: 'Lunch',
+            room: 'Cafeteria / Commons',
+            timeLabel: ts.time,
+            startMin: ts.startMin,
+            endMin: ts.endMin,
+            emoji: '🍔'
+          });
+        } else {
+          const classIdx = (i > 2) ? i - 1 : i;
+          const cObj = base[order[classIdx]][activeSemester];
+          const badge = getSubjectBadge(cObj.title);
+          entries.push({
+            kind: 'class',
+            title: cObj.title,
+            room: cObj.room,
+            teacher: cObj.teacher,
+            timeLabel: ts.time,
+            startMin: ts.startMin,
+            endMin: ts.endMin,
+            emoji: badge.emoji
+          });
+        }
+      });
+    }
+
+    const matchingEvents = customEvents.filter(ce => {
+      if (ce.date) return ce.date === todayStr;
+      if (weekend) return false;
+      if (ce.day === 'all') return true;
+      return ce.day === dayNum;
+    });
+
+    matchingEvents.forEach(ce => {
+      const sMin = parseTimeToMinutes(ce.time);
+      entries.push({
+        kind: 'event',
+        title: ce.title,
+        room: ce.location || 'Event',
+        timeLabel: ce.time,
+        startMin: sMin,
+        endMin: sMin + 45,
+        emoji: ce.emoji || '📅'
+      });
+    });
+
+    entries.sort((a, b) => a.startMin - b.startMin);
+
+    const activeEntry = entries.find(e => currentMin >= e.startMin && currentMin < e.endMin) || null;
+    const nextEntry = entries.find(e => e.startMin > currentMin) || null;
+
+    const nextSchoolDate = getNextSchoolDayObj();
+    const nextSchoolDayNum = getDayFromDateObj(nextSchoolDate);
+    const nextOrder = (nextSchoolDayNum === 1) ? [0, 1, 2, 3] : [1, 0, 3, 2];
+    const firstNextClass = student.baseSchedule[nextOrder[0]][activeSemester];
+    const firstNextBadge = getSubjectBadge(firstNextClass.title);
+    const tomorrowCheck = new Date(now);
+    tomorrowCheck.setDate(now.getDate() + 1);
+    const isTomorrow = formatDateISO(tomorrowCheck) === formatDateISO(nextSchoolDate);
+    const nextDayWord = isTomorrow
+      ? 'Tomorrow'
+      : nextSchoolDate.toLocaleDateString('en-US', { weekday: 'short' });
+
+    return {
+      weekend,
+      dayNum,
+      currentMin,
+      activeEntry,
+      nextEntry,
+      nextPreview: {
+        dayWord: nextDayWord,
+        title: firstNextClass.title,
+        room: firstNextClass.room,
+        timeLabel: regularTimes[0].time,
+        emoji: firstNextBadge.emoji
+      }
+    };
+  }
+
+  // Generate 60 radiating tick marks around a rounded-squircle perimeter (0-59 seconds)
+  function buildSquircleSecondsTicksSVG(currentSec) {
+    const size = 220;
+    const inset = 14;
+    const rx = 48;
+    const strokeLen = 10;
+
+    // Build an invisible SVG rounded-rect path to sample 60 evenly-spaced perimeter points & outward normals
+    const ns = 'http://www.w3.org/2000/svg';
+    const tempSvg = document.createElementNS(ns, 'svg');
+    const path = document.createElementNS(ns, 'path');
+    const w = size - inset * 2;
+    const h = size - inset * 2;
+    const x0 = inset;
+    const y0 = inset;
+
+    // Start at top-center (12 o'clock) and trace clockwise around the rounded squircle
+    const midX = x0 + w / 2;
+    const d = [
+      `M ${midX} ${y0}`,
+      `L ${x0 + w - rx} ${y0}`,
+      `A ${rx} ${rx} 0 0 1 ${x0 + w} ${y0 + rx}`,
+      `L ${x0 + w} ${y0 + h - rx}`,
+      `A ${rx} ${rx} 0 0 1 ${x0 + w - rx} ${y0 + h}`,
+      `L ${x0 + rx} ${y0 + h}`,
+      `A ${rx} ${rx} 0 0 1 ${x0} ${y0 + h - rx}`,
+      `L ${x0} ${y0 + rx}`,
+      `A ${rx} ${rx} 0 0 1 ${x0 + rx} ${y0}`,
+      `Z`
+    ].join(' ');
+
+    path.setAttribute('d', d);
+    tempSvg.appendChild(path);
+    const totalLen = path.getTotalLength();
+    let lines = '';
+
+    for (let i = 0; i < 60; i++) {
+      const dist = (i / 60) * totalLen;
+      const pt = path.getPointAtLength(dist);
+      const ptBefore = path.getPointAtLength((dist - 0.5 + totalLen) % totalLen);
+      const ptAfter = path.getPointAtLength((dist + 0.5) % totalLen);
+
+      // Tangent vector along clockwise path -> outward normal is (dy, -dx)
+      const tx = ptAfter.x - ptBefore.x;
+      const ty = ptAfter.y - ptBefore.y;
+      const tMag = Math.hypot(tx, ty) || 1;
+      const nx = ty / tMag;
+      const ny = -tx / tMag;
+
+      const x1 = pt.x.toFixed(2);
+      const y1 = pt.y.toFixed(2);
+      const x2 = (pt.x + nx * strokeLen).toFixed(2);
+      const y2 = (pt.y + ny * strokeLen).toFixed(2);
+
+      const isLit = i <= currentSec;
+      const strokeColor = isLit ? 'var(--sb-tick-lit)' : 'var(--sb-tick-dim)';
+      const strokeOpacity = isLit ? (i === currentSec ? '1' : '0.88') : '1';
+
+      lines += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${strokeColor}" stroke-opacity="${strokeOpacity}" stroke-width="2.3" stroke-linecap="round" />`;
+    }
+
+    return `<svg class="sb-squircle-svg" viewBox="0 0 220 220" aria-hidden="true">${lines}</svg>`;
+  }
+
+  // Generate clean iOS StandBy Analog Clock SVG
+  function buildAnalogClockSVG(now) {
+    const secs = now.getSeconds();
+    const mins = now.getMinutes() + secs / 60;
+    const hrs = (now.getHours() % 12) + mins / 60;
+
+    const secAngle = secs * 6;
+    const minAngle = mins * 6;
+    const hrAngle = hrs * 30;
+
+    let ticks = '';
+    for (let i = 0; i < 60; i++) {
+      const isHour = i % 5 === 0;
+      const angle = i * 6;
+      const y1 = isHour ? 14 : 16;
+      const y2 = isHour ? 25 : 21;
+      const w = isHour ? 2.6 : 1.3;
+      const col = isHour ? 'var(--sb-tick-lit)' : 'var(--sb-tick-dim)';
+      ticks += `<line x1="110" y1="${y1}" x2="110" y2="${y2}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" transform="rotate(${angle} 110 110)" />`;
+    }
+
+    return `
+      <svg class="sb-squircle-svg" viewBox="0 0 220 220" aria-hidden="true">
+        <circle cx="110" cy="110" r="102" fill="var(--sb-card-bg)" stroke="var(--sb-card-border)" stroke-width="1.5" />
+        ${ticks}
+        <!-- Hour Hand -->
+        <line x1="110" y1="118" x2="110" y2="58" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" transform="rotate(${hrAngle} 110 110)" />
+        <!-- Minute Hand -->
+        <line x1="110" y1="122" x2="110" y2="34" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" transform="rotate(${minAngle} 110 110)" />
+        <!-- Second Hand -->
+        <line x1="110" y1="128" x2="110" y2="26" stroke="var(--sb-accent)" stroke-width="2" stroke-linecap="round" transform="rotate(${secAngle} 110 110)" />
+        <circle cx="110" cy="110" r="5" fill="var(--sb-accent)" />
+        <circle cx="110" cy="110" r="2" fill="#000000" />
+      </svg>
+    `;
+  }
+
+  function renderStandByScreen(showEntryGuide = false) {
+    if (!standByOpen) return;
+    const overlay = document.getElementById('standbyOverlay');
+    const now = new Date();
+
+    let hours = now.getHours();
+    hours = hours % 12;
+    if (hours === 0) hours = 12;
+    const mins = String(now.getMinutes()).padStart(2, '0');
+    const secsNum = now.getSeconds();
+    const colonDim = secsNum % 2 === 1 ? 'dim' : '';
+
+    const dateStr = now.toLocaleDateString('en-US', {
+      weekday: 'short',
+      month: 'short',
+      day: 'numeric'
+    }).toUpperCase();
+
+    const snap = getStandByScheduleSnapshot();
+    const dayBadgeText = snap.weekend ? 'WEEKEND' : `DAY ${snap.dayNum}`;
+
+    // ------------------------------------------------------------
+    // LEFT STACK: 0 = Date & Time | 1 = Digital Squircle | 2 = Analog
+    // ------------------------------------------------------------
+    let leftFaceHTML = '';
+    if (standByLeftIndex === 0) {
+      leftFaceHTML = `
+        <div class="sb-face-datetime" onclick="handleStandByClockTap(event)">
+          <div class="sb-date-eyebrow">${dateStr} • ${dayBadgeText}</div>
+          <div class="sb-time-digits-lg">
+            <span>${hours}</span><span class="sb-colon ${colonDim}">:</span><span>${mins}</span>
+          </div>
+        </div>
+      `;
+    } else if (standByLeftIndex === 1) {
+      leftFaceHTML = `
+        <div class="sb-face-squircle-clock" onclick="handleStandByClockTap(event)">
+          ${buildSquircleSecondsTicksSVG(secsNum)}
+          <div class="sb-squircle-time">
+            <span>${hours}</span><span class="sb-colon ${colonDim}">:</span><span>${mins}</span>
+          </div>
+        </div>
+      `;
+    } else {
+      leftFaceHTML = `
+        <div class="sb-face-analog" onclick="handleStandByClockTap(event)">
+          ${buildAnalogClockSVG(now)}
+        </div>
+      `;
+    }
+
+    const leftDotsHTML = [0, 1, 2].map(idx =>
+      `<span class="sb-edge-dot ${standByLeftIndex === idx ? 'active' : ''}"></span>`
+    ).join('');
+
+    // ------------------------------------------------------------
+    // RIGHT STACK: 0 = Next Class (Screenshot Layout) | 1 = Upcoming Tasks
+    // ------------------------------------------------------------
+    let rightFaceHTML = '';
+    if (standByRightIndex === 0) {
+      let statusTitle = 'UP NEXT';
+      let countdownStr = '';
+      let subjectEmoji = '📖';
+      let subjectName = 'No Classes';
+      let dayWord = 'Today';
+      let startTimeFormatted = '';
+      let roomText = '';
+
+      if (snap.activeEntry) {
+        const e = snap.activeEntry;
+        statusTitle = 'IN PROGRESS';
+        countdownStr = formatLiveMMSS(e.endMin - snap.currentMin);
+        subjectEmoji = e.emoji;
+        subjectName = e.title;
+        dayWord = 'Now';
+        startTimeFormatted = formatCompactTimeLower(e.timeLabel);
+        roomText = e.room;
+      } else if (snap.nextEntry) {
+        const n = snap.nextEntry;
+        statusTitle = 'UP NEXT';
+        countdownStr = formatLiveMMSS(n.startMin - snap.currentMin);
+        subjectEmoji = n.emoji;
+        subjectName = n.title;
+        dayWord = 'Today';
+        startTimeFormatted = formatCompactTimeLower(n.timeLabel);
+        roomText = n.room;
+      } else {
+        const p = snap.nextPreview;
+        statusTitle = snap.weekend ? 'WEEKEND' : 'UP NEXT';
+        countdownStr = `Day ${getDayFromDateObj(getNextSchoolDayObj())}`;
+        subjectEmoji = p.emoji;
+        subjectName = p.title;
+        dayWord = p.dayWord;
+        startTimeFormatted = formatCompactTimeLower(p.timeLabel);
+        roomText = p.room;
+      }
+
+      rightFaceHTML = `
+        <div class="sb-face-upnext">
+          <div class="sb-upnext-top">
+            <div class="sb-upnext-status-wrap">
+              <div class="sb-status-pill-icon">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                  <line x1="6" y1="10" x2="6" y2="14"></line>
+                  <line x1="10" y1="6" x2="10" y2="18"></line>
+                  <line x1="14" y1="8" x2="14" y2="16"></line>
+                  <line x1="18" y1="11" x2="18" y2="13"></line>
+                </svg>
+              </div>
+              <span class="sb-status-label">${statusTitle}</span>
+            </div>
+            <span class="sb-countdown-timer">${escapeHTML(countdownStr)}</span>
+          </div>
+
+          <div class="sb-upnext-subject-row">
+            <span class="sb-subject-glyph">${subjectEmoji}</span>
+            <span class="sb-subject-title">${escapeHTML(subjectName)}</span>
+          </div>
+
+          <div class="sb-upnext-details">
+            <div class="sb-when-line">
+              <span class="sb-when-day">${escapeHTML(dayWord)}</span>
+              <span style="color: var(--sb-muted);"> • </span>
+              <span>${escapeHTML(startTimeFormatted)}</span>
+            </div>
+            <div class="sb-room-line">${escapeHTML(roomText)}</div>
+          </div>
+        </div>
+      `;
+    } else {
+      const activeTasks = tasks.filter(t => !t.completed);
+      let listHTML = '';
+      if (activeTasks.length === 0) {
+        listHTML = `<div style="font-size: 0.96rem; color: var(--sb-muted); padding: 12px 0;">All caught up! No pending tasks.</div>`;
+      } else {
+        listHTML = `<div class="sb-task-list">` + activeTasks.slice(0, 4).map(t => `
+          <div class="sb-task-row" onclick="toggleTaskFromStandBy(${t.id}, event)">
+            <div class="sb-task-check"></div>
+            <div style="min-width: 0; flex: 1;">
+              <div style="font-size: 0.95rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHTML(t.title)}</div>
+              <div style="font-size: 0.76rem; color: var(--sb-accent-warm); margin-top: 1px;">${escapeHTML(t.classKey)}</div>
+            </div>
+          </div>
+        `).join('') + `</div>`;
+      }
+
+      rightFaceHTML = `
+        <div class="sb-face-tasks">
+          <div class="sb-tasks-header">
+            <span class="sb-tasks-title">Upcoming Tasks</span>
+            <span class="sb-tasks-count">${activeTasks.length} left</span>
+          </div>
+          ${listHTML}
+        </div>
+      `;
+    }
+
+    const rightDotsHTML = [0, 1].map(idx =>
+      `<span class="sb-edge-dot ${standByRightIndex === idx ? 'active' : ''}"></span>`
+    ).join('');
+
+    const existingToast = document.getElementById('sbEntryToast');
+    const keepToastVisible = showEntryGuide || (existingToast && existingToast.classList.contains('visible'));
+    const existingPill = document.getElementById('sbTintPill');
+    const keepPillVisible = existingPill && existingPill.classList.contains('visible');
+    const currentTintObj = standByTints.find(t => t.id === standByTint) || standByTints[0];
+
+    overlay.innerHTML = `
+      <div class="sb-tint-pill ${keepPillVisible ? 'visible' : ''}" id="sbTintPill">Accent: ${escapeHTML(currentTintObj.label)}</div>
+
+      <div class="sb-split-grid">
+        <div class="sb-stack-col"
+             onmousedown="handleStandByPointerDown('left', event)"
+             onmouseup="handleStandByPointerUp('left', event)"
+             ontouchstart="handleStandByPointerDown('left', event)"
+             ontouchend="handleStandByPointerUp('left', event)"
+             onwheel="handleStandByWheel('left', event)">
+          <div class="sb-edge-dots left">${leftDotsHTML}</div>
+          <div class="sb-stack-viewport ${standByLastFlipSide === 'left' ? 'flip-anim' : ''}">
+            ${leftFaceHTML}
+          </div>
+        </div>
+
+        <div class="sb-stack-col"
+             onmousedown="handleStandByPointerDown('right', event)"
+             onmouseup="handleStandByPointerUp('right', event)"
+             ontouchstart="handleStandByPointerDown('right', event)"
+             ontouchend="handleStandByPointerUp('right', event)"
+             onwheel="handleStandByWheel('right', event)">
+          <div class="sb-edge-dots right">${rightDotsHTML}</div>
+          <div class="sb-stack-viewport ${standByLastFlipSide === 'right' ? 'flip-anim' : ''}">
+            ${rightFaceHTML}
+          </div>
+        </div>
+      </div>
+
+      <div class="sb-entry-toast ${keepToastVisible ? 'visible' : ''}" id="sbEntryToast" onclick="dismissStandByEntryToast(event)">
+        <div class="sb-toast-row">
+          <span style="font-size: 1rem;">↕️</span>
+          <span><strong>Swipe up or down</strong> on either side to switch clock styles or tasks</span>
+        </div>
+        <div class="sb-toast-row">
+          <span style="font-size: 1rem;">🎨</span>
+          <span><strong>Tap the clock</strong> for accent colors • <strong>Double-tap</strong> to exit</span>
+        </div>
+      </div>
+    `;
+
+    if (showEntryGuide) {
+      if (standByToastTimer) clearTimeout(standByToastTimer);
+      standByToastTimer = setTimeout(() => {
+        const toast = document.getElementById('sbEntryToast');
+        if (toast) toast.classList.remove('visible');
+      }, 5200);
+    }
   }
 
   // 4-Step Interactive First-Time Onboarding Flow
@@ -1611,10 +2726,10 @@
             </div>
           </div>
           <div class="onboarding-feature-item">
-            <div class="onboarding-feature-icon">🗓️</div>
+            <div class="onboarding-feature-icon">🌙</div>
             <div>
-              <div style="font-weight: 600; font-size: 0.92rem;">Future Date Flipper</div>
-              <div style="font-size: 0.78rem; color: var(--text-muted);">Preview any upcoming day & timed events</div>
+              <div style="font-weight: 600; font-size: 0.92rem;">iOS StandBy Mode</div>
+              <div style="font-size: 0.78rem; color: var(--text-muted);">Desk clock, Up Next class & live tasks</div>
             </div>
           </div>
           <div class="onboarding-feature-item">
@@ -2309,6 +3424,21 @@
     const notesCount = Object.values(classNotes).filter(v => String(v || '').trim().length > 0).length;
 
     popover.innerHTML = `
+      <button type="button" class="popover-menu-row" onclick="enterStandByMode()">
+        <span class="popover-row-left">
+          <svg viewBox="0 0 24 24">
+            <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+            <circle cx="8.5" cy="12" r="2.5"></circle>
+            <line x1="14" y1="10" x2="18.5" y2="10"></line>
+            <line x1="14" y1="14" x2="17" y2="14"></line>
+          </svg>
+          <span>StandBy Mode</span>
+        </span>
+        <span class="popover-row-count">Enter ›</span>
+      </button>
+
+      <div class="popover-divider"></div>
+
       <button type="button" class="popover-menu-row" onclick="closeMenuPopover(); switchView('schedule');">
         <span class="popover-row-left">
           <svg viewBox="0 0 24 24">
@@ -2637,8 +3767,11 @@
         <button class="student-pill ${dayOverride === 'weekend' ? 'active' : ''}" style="padding: 9px 4px; font-size: 0.8rem;" onclick="setDayOverrideMode('weekend')">Weekend</button>
       </div>
 
-      <label>App Walkthrough</label>
-      <button class="student-pill" style="width: 100%;" onclick="openOnboarding(1)">🪐 Replay Onboarding</button>
+      <label>StandBy & Walkthrough</label>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <button class="student-pill" style="width: 100%;" onclick="enterStandByMode()">🌙 Launch StandBy Mode</button>
+        <button class="student-pill" style="width: 100%;" onclick="openOnboarding(1)">🪐 Replay Onboarding</button>
+      </div>
     `;
   }
 
@@ -2993,6 +4126,7 @@
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      if (standByOpen) exitStandByMode();
       closeMenuPopover();
       closeSheets();
     }
@@ -3001,4 +4135,4 @@
   document.addEventListener('DOMContentLoaded', init);
 </script>
 </body>
-</html>
+</html> 
